@@ -3,8 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FFF4E6">
+<meta name="theme-color" content="#16121A">
 <title>Ma Cuisine</title>
+<script>
+/* Applique le thème avant l'affichage (évite un flash clair). Sombre par défaut. */
+(function(){ var m = 'dark'; try { m = localStorage.getItem('ma-cuisine-theme') || 'dark'; } catch(e){}
+  if (m === 'auto') m = (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', m); })();
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='24' width='44' height='30' rx='8' fill='%23FF6B4A'/%3E%3Crect x='6' y='20' width='52' height='8' rx='4' fill='%23E2553A'/%3E%3Crect x='28' y='12' width='8' height='8' rx='3' fill='%23E2553A'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -283,6 +289,8 @@ details.more-opts[open] summary::before{content:"▾ ";}
 .steps{margin:14px 0 0;padding-left:22px;font-size:14.5px;line-height:1.45}
 .steps li{margin:4px 0}
 .steps li::marker{font-weight:900;color:var(--accent)}
+.tip{margin-top:12px;background:#FFF3C9;border-radius:14px;padding:10px 12px;font-size:13.5px;font-weight:600;line-height:1.4;color:#5B4300}
+.tip b{color:#3B2A00}
 .r-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .skeleton{height:180px;border-radius:22px;margin-top:14px;background:linear-gradient(90deg,#F6EFE7 25%,#FBF7F2 50%,#F6EFE7 75%);background-size:200% 100%;animation:shimmer 1.2s infinite}
 @keyframes shimmer{to{background-position:-200% 0}}
@@ -343,6 +351,89 @@ img.photo-stk{display:block;object-fit:cover;border-radius:24%;border:3px solid 
 .store-banner div{background:#FFE6E3!important;color:#8E2A2E!important}
 .pill.warn{background:#FFE3E0;color:#A4282E}
 .store-info{font-size:13px;font-weight:700;background:#FAF6F1;border-radius:14px;padding:10px 12px;line-height:1.45}
+.theme-seg button{font-size:13.5px}
+
+/* ---------- Thème sombre ---------- */
+html[data-theme="dark"]{
+  --bg:#16121A; --ink:#F2EAF0; --muted:#A79DB0; --line:#352D3B; --card:#211B26;
+  --s1:#211B26; --s2:#2A2330; --s3:#342C3B; --deep:#120F15;
+  --chip-on:rgba(255,107,74,.17); --chip-on-ink:#FFB4A0;
+  --shadow:0 18px 40px -18px rgba(0,0,0,.8);
+  color-scheme:dark;
+}
+html[data-theme="dark"] .pill.demo{background:#3A2C12;color:#FFC86B}
+html[data-theme="dark"] .pill.ai{background:#133426;color:#6FE0A6}
+html[data-theme="dark"] .pill.warn{background:#4A1F22;color:#FF9A9E}
+html[data-theme="dark"] .icon-btn{background:var(--s2);box-shadow:0 3px 0 var(--deep),0 8px 18px -12px rgba(0,0,0,.8)}
+html[data-theme="dark"] .icon-btn:active{box-shadow:0 1px 0 var(--deep)}
+/* cuisine : mur sombre, meubles légèrement tamisés */
+html[data-theme="dark"] .kitchen{background-color:#251E2A;background-image:linear-gradient(rgba(255,255,255,.035) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.035) 2px,transparent 2px)}
+html[data-theme="dark"] .kitchen::after{background:repeating-linear-gradient(90deg,#7A5434 0 40px,#6A4729 40px 80px)}
+html[data-theme="dark"] .placards,html[data-theme="dark"] .fridge,html[data-theme="dark"] .freezer,html[data-theme="dark"] .drawer{filter:brightness(.8) saturate(.9)}
+html[data-theme="dark"] .counter::after{background:#3D3443;box-shadow:0 5px 0 #29222E}
+html[data-theme="dark"] .zone-label{background:var(--s1);box-shadow:0 3px 0 rgba(0,0,0,.35)}
+html[data-theme="dark"] .zone-label b{background:var(--accent);color:#fff}
+html[data-theme="dark"] .more{color:#2A2433}
+html[data-theme="dark"] .demo-banner div{background:var(--s1);box-shadow:0 3px 0 var(--deep)}
+/* boutons */
+html[data-theme="dark"] .btn{background:var(--s3);box-shadow:0 4px 0 var(--deep)}
+html[data-theme="dark"] .btn:active{box-shadow:0 1px 0 var(--deep)}
+html[data-theme="dark"] .btn.small{box-shadow:0 3px 0 var(--deep)}
+html[data-theme="dark"] .btn.primary{background:var(--accent);box-shadow:0 5px 0 var(--accent-d)}
+html[data-theme="dark"] .btn.sun{background:var(--sun);box-shadow:0 5px 0 var(--sun-d)}
+html[data-theme="dark"] .btn.danger{background:var(--danger);box-shadow:0 5px 0 var(--danger-d)}
+html[data-theme="dark"] .btn.ghost{background:transparent;box-shadow:none}
+/* vue d'une zone */
+html[data-theme="dark"] .z-frigo{background:#121D1B}
+html[data-theme="dark"] .z-placards{background:#1F1711}
+html[data-theme="dark"] .z-congel{background:#121923}
+html[data-theme="dark"] .z-frigo .interior{background:linear-gradient(180deg,#1E2E2B,#172421);box-shadow:inset 0 0 0 10px #2D4943,inset 0 22px 30px -18px rgba(180,255,230,.12)}
+html[data-theme="dark"] .z-placards .interior{background:#2B1F16;box-shadow:inset 0 0 0 10px #6E4B2C,inset 0 0 0 13px #4C321C}
+html[data-theme="dark"] .z-congel .interior{background:linear-gradient(180deg,#1E2836,#17202C);box-shadow:inset 0 0 0 10px #2C4461}
+html[data-theme="dark"] .z-frigo .shelves{--plank:rgba(95,160,148,.45);--plank-shadow:rgba(30,70,64,.8)}
+html[data-theme="dark"] .z-placards .shelves{--plank:#77502F;--plank-shadow:#4E331D}
+html[data-theme="dark"] .z-congel .shelves{--plank:rgba(95,135,190,.5);--plank-shadow:rgba(30,55,95,.8)}
+html[data-theme="dark"] .door{filter:brightness(.8)}
+html[data-theme="dark"] .badge{background:var(--s3);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+html[data-theme="dark"] .badge.low{background:#4A2219;color:#FFAD94}
+html[data-theme="dark"] .gauge{background:#4A3F50}
+html[data-theme="dark"] .add-tile{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.04)}
+html[data-theme="dark"] .add-tile:hover{background:rgba(255,255,255,.09)}
+/* fenêtres */
+html[data-theme="dark"] .backdrop{background:rgba(5,3,8,.62)}
+html[data-theme="dark"] .sheet{background:var(--s1);box-shadow:0 -10px 40px -10px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.05)}
+html[data-theme="dark"] .sheet::before{background:#4A4050}
+html[data-theme="dark"] .sheet-close{background:var(--s3);box-shadow:none}
+html[data-theme="dark"] .input,html[data-theme="dark"] .det input[type=text],html[data-theme="dark"] .det select,html[data-theme="dark"] .det input[type=number]{background:var(--bg)}
+html[data-theme="dark"] .seg{background:var(--bg)}
+html[data-theme="dark"] .seg button.on{background:var(--s3);box-shadow:0 2px 0 rgba(0,0,0,.4)}
+html[data-theme="dark"] .chip,html[data-theme="dark"] .fracs button,html[data-theme="dark"] .icon-grid button,html[data-theme="dark"] .mp,
+html[data-theme="dark"] .preview-row,html[data-theme="dark"] .det,html[data-theme="dark"] .store-info{background:var(--s2)}
+html[data-theme="dark"] .chip.on,html[data-theme="dark"] .fracs button.on,html[data-theme="dark"] .icon-grid button.on,html[data-theme="dark"] .mp.on{background:var(--chip-on);color:var(--chip-on-ink)}
+html[data-theme="dark"] .vjar{background:var(--bg);border-color:#6A5D70}
+html[data-theme="dark"] .mp i{color:#2A2433}
+html[data-theme="dark"] .hint,html[data-theme="dark"] .r-ing.missing span,html[data-theme="dark"] .cook-row .s b.gone{color:#FF9C82}
+html[data-theme="dark"] .main-note{color:#FFA98F}
+html[data-theme="dark"] .add-opt.gal{background:#3A2C12;color:#FFD9A0}
+html[data-theme="dark"] .notice.demo{background:#3A2C12;color:#FFC86B}
+html[data-theme="dark"] .notice.err{background:#4A1F22;color:#FF9A9E}
+html[data-theme="dark"] .notice.ok{background:#133426;color:#6FE0A6}
+html[data-theme="dark"] .store-banner div{background:#4A1F22!important;color:#FFB0B3!important}
+html[data-theme="dark"] .store-info span[style*="#A4282E"]{color:#FF9A9E!important}
+/* recettes */
+html[data-theme="dark"] .recipe{background:#251F2B;border-color:var(--line)}
+html[data-theme="dark"] .time{background:var(--s3);box-shadow:0 2px 0 var(--deep)}
+html[data-theme="dark"] .tag{background:var(--s3)}
+html[data-theme="dark"] .tag.rapide{background:#16304A;color:#8EC2FF}
+html[data-theme="dark"] .tag.anti-gaspi{background:#133426;color:#6FE0A6}
+html[data-theme="dark"] .tag.gourmand{background:#44182A;color:#FF9CC0}
+html[data-theme="dark"] .recipe p{color:#C9BFCF}
+html[data-theme="dark"] .tip{background:#33290E;color:#F0D78E}
+html[data-theme="dark"] .tip b{color:#FFE7A0}
+html[data-theme="dark"] .skeleton{background:linear-gradient(90deg,#241E2A 25%,#2F2835 50%,#241E2A 75%);background-size:200% 100%}
+html[data-theme="dark"] .spinner.dark{border-color:rgba(255,255,255,.14);border-top-color:var(--accent)}
+html[data-theme="dark"] .shop-list .x:hover{background:var(--s3)}
+html[data-theme="dark"] .toast{background:#3A3241;color:var(--ink);box-shadow:0 12px 30px -10px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06)}
 
 @media (max-width:560px){
   .kitchen{padding:12px 12px 22px;gap:10px;grid-template-rows:minmax(150px,auto) 70px minmax(112px,auto);border-radius:24px}
@@ -598,7 +689,18 @@ function seedItems(){
     makeItem({ name:'Sauce tomate', zone:'placards', mode:'fraction', frac:1, icon:'jar' }),
   ];
 }
-function defaultState(){ return { version:1, items:seedItems(), shopping:[], settings:{ apiKey:'', model:DEFAULT_MODEL, hideBanner:false } }; }
+function defaultState(){ return { version:1, items:seedItems(), shopping:[], settings:{ apiKey:'', model:DEFAULT_MODEL, hideBanner:false, theme:'dark' } }; }
+/* ---------- Thème : 'dark' | 'light' | 'auto' ---------- */
+const THEMES = { dark:'🌙 Sombre', light:'☀️ Clair', auto:'🖥️ Auto' };
+function applyTheme(){
+  const mode = THEMES[state.settings.theme] ? state.settings.theme : 'dark';
+  const sysLight = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches;
+  const t = mode === 'auto' ? (sysLight ? 'light' : 'dark') : mode;
+  document.documentElement.setAttribute('data-theme', t);
+  const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = t === 'dark' ? '#16121A' : '#FFF4E6';
+  try { localStorage.setItem('ma-cuisine-theme', mode); } catch(e){}
+}
+if (window.matchMedia){ const mq = matchMedia('(prefers-color-scheme: light)'); const on = () => { if (state.settings.theme === 'auto') applyTheme(); }; mq.addEventListener ? mq.addEventListener('change', on) : mq.addListener(on); }
 function normalizeState(s){
   const d = defaultState();
   return {
@@ -606,6 +708,7 @@ function normalizeState(s){
     items: Array.isArray(s.items) ? s.items.map(makeItem) : d.items,
     shopping: Array.isArray(s.shopping) ? s.shopping.filter(x => x && x.name).map(x => ({ id:x.id||uid(), name:String(x.name), done:!!x.done })) : [],
     settings: Object.assign({}, d.settings, s.settings || {}),
+    recent: Array.isArray(s.recent) ? s.recent.filter(r => r && typeof r.t === 'string' && r.at).slice(-60) : [],
   };
 }
 /* ---------- IndexedDB (principal) → localStorage (secours) → mémoire (dernier recours) ---------- */
@@ -780,7 +883,7 @@ function renderHeader(){
   if (show){ $('#bannerSettings').onclick = openSettings; $('#bannerHide').onclick = () => { state.settings.hideBanner = true; commit(); }; }
 }
 
-function rerender(){ renderKitchen(); renderHeader(); if (zoneLayer) renderShelves(); }
+function rerender(){ applyTheme(); renderKitchen(); renderHeader(); if (zoneLayer) renderShelves(); }
 
 function bumpZones(zones){
   [...new Set(zones)].forEach(z => { const el = $(`#kitchen [data-zone="${z}"]`); if (el){ el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } });
@@ -1254,44 +1357,203 @@ S'il n'y a aucun aliment, renvoie une liste vide.`;
 /* =====================================================================
    RECETTES
    ===================================================================== */
-const R = (re) => ({ re });
+/* Carnet de recettes « étudiant pressé mais exigeant » : rapides, peu de matériel, vraiment bonnes.
+   I(clé, nom, unités, fraction, optionnel) : unités = quantité si l'aliment se compte, fraction = part du paquet sinon. */
+const RX = {
+  egg:/oeuf/, chk:/poulet|dinde|escalope/, butter:/beurre/, milk:/\blait\b(?! de coco)/, gno:/gnocchi/,
+  pasta:/pates?\b|spaghetti|penne|fusilli|tagliatelle|macaroni|linguine|coquillette|rigatoni|farfalle/,
+  oil:/huile/, tom:/sauce tomate|coulis|passata|pulpe|tomates? concassee/, cheese:/fromage|parmesan|emmental|mozza|comte|gruyere|feta|chevre|cheddar|raclette/,
+  mozza:/mozza|burrata|emmental|fromage rape|gruyere|comte|cheddar/, cream:/creme(?! glacee)|mascarpone|ricotta/, garlic:/\bail\b/, onion:/oignon|echalote/,
+  rice:/\briz\b/, lemon:/citron/, ham:/jambon|lardon|bacon|chorizo|pancetta/, soy:/soja|soy/, honey:/miel|sirop d.erable/,
+  bread:/\bpain|baguette|brioche|toast/, tortilla:/tortilla|wrap|galette de ble/, potato:/pomme de terre|patate|grenaille/,
+  spinach:/epinard/, mush:/champignon/, veg:/courgette|poivron|carotte|brocoli|haricot vert|aubergine|legume|petits pois|epinard|champignon/,
+  coco:/lait de coco|creme de coco|coco/, spice:/curry|paprika|cumin|piment|epice|garam/, tuna:/thon/, salmon:/saumon/,
+  mince:/hache|steak|boeuf/, flour:/farine|maizena/, sugar:/sucre/, choco:/chocolat|cacao|nutella/, noodle:/nouille|ramen|udon/,
+  pesto:/pesto/, mustard:/moutarde/, avocado:/avocat/, crumbs:/chapelure|panko|corn ?flakes/, peas:/petits pois/, sesame:/sesame/,
+};
+const I = (k, name, units = 1, frac = 0.25, opt = false) => ({ re: RX[k], name, units, frac, opt });
+const ALL = (k, name, opt = false) => ({ re: RX[k], name, all: true, opt });
+const OPT = (k, name, units = 1, frac = 0.1) => I(k, name, units, frac, true);
+
 const LOCAL_RECIPES = [
-  { title:'Gnocchis dorés, beurre & sauce tomate', time:12, tags:['rapide','gourmand'], desc:'Des gnocchis poêlés croustillants, nappés de sauce tomate. Le réconfort en 12 minutes.',
-    uses:[ {re:/gnocchi/, name:'Gnocchis', all:true}, {re:/beurre/, name:'Beurre', frac:0.1, units:1}, {re:/sauce tomate|coulis|passata/, name:'Sauce tomate', frac:0.5, units:1}, {re:/fromage|parmesan|emmental|mozza|comte/, name:'Fromage', frac:0.25, units:1, opt:true} ],
-    steps:['Fais fondre une noisette de beurre dans une grande poêle à feu vif.','Ajoute les gnocchis et laisse-les dorer 5 à 6 min en les retournant une fois.','Verse la sauce tomate, sale, poivre et laisse napper 2 min.','Sers aussitôt, avec un peu de fromage râpé si tu en as.'] },
-  { title:'Omelette baveuse', time:8, tags:['rapide','anti-gaspi'], desc:'Le classique express qui sauve les fins de frigo (et la fin du lait).',
-    uses:[ {re:/oeuf/, name:'Œufs', units:3, frac:0.5}, {re:/\blait\b/, name:'Lait', frac:0.1, units:1}, {re:/beurre/, name:'Beurre', frac:0.05, units:1}, {re:/fromage|emmental|comte|gruyere/, name:'Fromage', frac:0.25, units:1, opt:true}, {re:/jambon|lardon/, name:'Jambon', units:2, frac:0.25, opt:true} ],
-    steps:['Bats les œufs avec un trait de lait, sel et poivre.','Fais mousser le beurre dans une poêle à feu moyen.','Verse les œufs, ramène les bords vers le centre avec une spatule.','Retire du feu quand le centre est encore baveux, plie et sers.'] },
-  { title:'Pâtes au poulet & sauce tomate', time:20, tags:['gourmand'], desc:'Un plat complet et généreux, parfait pour un soir de semaine.',
-    uses:[ {re:/pates?\b|spaghetti|penne|fusilli|tagliatelle|macaroni/, name:'Pâtes', frac:0.25, units:1}, {re:/poulet|dinde/, name:'Poulet', units:2, frac:0.5}, {re:/sauce tomate|coulis|passata/, name:'Sauce tomate', frac:0.5, units:1}, {re:/huile/, name:'Huile d’olive', frac:0.05, units:0}, {re:/oignon|\bail\b/, name:'Oignon', units:1, frac:0.25, opt:true} ],
-    steps:['Fais cuire les pâtes dans une grande casserole d’eau salée.','Coupe le poulet en dés et fais-le dorer 6 à 7 min dans un filet d’huile d’olive.','Ajoute la sauce tomate, sale, poivre et laisse mijoter 5 min.','Égoutte les pâtes, mélange-les à la sauce et sers bien chaud.'] },
-  { title:'Pâtes ail & huile d’olive', time:12, tags:['rapide','anti-gaspi'], desc:'Trois fois rien, un maximum de goût : l’aglio e olio des soirs pressés.',
-    uses:[ {re:/pates?\b|spaghetti|penne|fusilli|linguine/, name:'Pâtes', frac:0.25, units:1}, {re:/huile/, name:'Huile d’olive', frac:0.1, units:0}, {re:/\bail\b/, name:'Ail', units:1, frac:0.25, opt:true}, {re:/fromage|parmesan/, name:'Parmesan', frac:0.25, units:1, opt:true} ],
-    steps:['Fais cuire les pâtes al dente.','Pendant ce temps, fais chauffer doucement l’huile d’olive (avec de l’ail émincé si tu en as).','Égoutte les pâtes en gardant une louche d’eau de cuisson.','Mélange pâtes, huile et un peu d’eau de cuisson pour lier. Poivre généreusement.'] },
-  { title:'Poulet poêlé au beurre', time:18, tags:['gourmand'], desc:'Des filets dorés et juteux, arrosés de beurre noisette.',
-    uses:[ {re:/poulet|dinde/, name:'Poulet', units:2, frac:0.5}, {re:/beurre/, name:'Beurre', frac:0.15, units:1}, {re:/\bail\b|herbe|thym/, name:'Ail / herbes', units:1, frac:0.1, opt:true} ],
-    steps:['Sale et poivre les filets de poulet.','Fais-les dorer 5 min par face dans une noisette de beurre.','Baisse le feu, ajoute le reste du beurre et arrose le poulet pendant 3 min.','Laisse reposer 2 min avant de trancher.'] },
-  { title:'Crêpes maison', time:25, tags:['gourmand','anti-gaspi'], desc:'Idéal pour finir le lait et les œufs avant qu’ils ne se perdent.',
-    uses:[ {re:/farine/, name:'Farine', frac:0.25, units:1}, {re:/oeuf/, name:'Œufs', units:2, frac:0.25}, {re:/\blait\b/, name:'Lait', frac:0.5, units:1}, {re:/beurre/, name:'Beurre', frac:0.05, units:1}, {re:/sucre/, name:'Sucre', frac:0.05, units:0, opt:true} ],
-    steps:['Fouette la farine avec les œufs.','Ajoute le lait petit à petit pour éviter les grumeaux, puis un peu de beurre fondu.','Laisse reposer la pâte 10 min si tu peux.','Cuis les crêpes dans une poêle chaude légèrement beurrée, 1 min par face.'] },
-  { title:'Œufs cocotte à la tomate', time:14, tags:['rapide','anti-gaspi'], desc:'Des œufs fondants posés sur un lit de sauce tomate.',
-    uses:[ {re:/oeuf/, name:'Œufs', units:2, frac:0.25}, {re:/sauce tomate|coulis|passata/, name:'Sauce tomate', frac:0.25, units:1}, {re:/beurre/, name:'Beurre', frac:0.05, units:1}, {re:/fromage|emmental|parmesan/, name:'Fromage', frac:0.1, units:1, opt:true} ],
-    steps:['Préchauffe le four à 180 °C (ou utilise une petite poêle couverte).','Beurre des ramequins, verse 2 cuillères de sauce tomate dans chacun.','Casse un œuf par-dessus, sale, poivre (et ajoute du fromage).','Enfourne 8 à 10 min : le blanc doit être pris, le jaune coulant.'] },
-  { title:'Gratin de gnocchis', time:25, tags:['gourmand'], desc:'Gnocchis, sauce tomate et fromage fondu qui file.',
-    uses:[ {re:/gnocchi/, name:'Gnocchis', all:true}, {re:/sauce tomate|coulis|passata/, name:'Sauce tomate', frac:0.5, units:1}, {re:/fromage|emmental|mozza|parmesan/, name:'Fromage râpé', frac:0.5, units:1} ],
-    steps:['Préchauffe le four à 200 °C.','Mélange les gnocchis crus avec la sauce tomate dans un plat.','Couvre de fromage râpé.','Enfourne 18 à 20 min jusqu’à ce que ce soit gratiné.'] },
-  { title:'Riz sauté aux œufs', time:15, tags:['rapide','anti-gaspi'], desc:'Le meilleur ami des restes de riz et des fonds de placard.',
-    uses:[ {re:/\briz\b/, name:'Riz', frac:0.25, units:1}, {re:/oeuf/, name:'Œufs', units:2, frac:0.25}, {re:/huile/, name:'Huile', frac:0.05, units:0}, {re:/petits pois|legume|carotte/, name:'Légumes', frac:0.25, units:1, opt:true} ],
-    steps:['Fais cuire le riz (ou utilise un reste de riz froid).','Fais chauffer l’huile dans une poêle, brouille les œufs et réserve.','Fais sauter le riz 3 min à feu vif (avec des légumes si tu en as).','Remets les œufs, assaisonne (sauce soja si dispo) et sers.'] },
-  { title:'Pâtes au beurre & parmesan', time:10, tags:['rapide'], desc:'La simplicité absolue, crémeuse et réconfortante.',
-    uses:[ {re:/pates?\b|spaghetti|penne|tagliatelle|fusilli/, name:'Pâtes', frac:0.25, units:1}, {re:/beurre/, name:'Beurre', frac:0.1, units:1}, {re:/fromage|parmesan|emmental/, name:'Parmesan', frac:0.25, units:1, opt:true} ],
-    steps:['Fais cuire les pâtes.','Égoutte en gardant un peu d’eau de cuisson.','Mélange hors du feu avec le beurre et le fromage, en ajoutant un peu d’eau pour rendre crémeux.','Poivre et déguste.'] },
-  { title:'Poulet à la crème', time:25, tags:['gourmand'], desc:'Un grand classique onctueux à servir avec des pâtes ou du riz.',
-    uses:[ {re:/poulet|dinde/, name:'Poulet', units:2, frac:0.5}, {re:/creme/, name:'Crème', frac:0.5, units:1}, {re:/beurre/, name:'Beurre', frac:0.05, units:1, opt:true}, {re:/champignon|oignon/, name:'Oignon / champignons', units:1, frac:0.25, opt:true} ],
-    steps:['Coupe le poulet en morceaux et fais-le dorer dans un peu de beurre.','Ajoute oignon ou champignons si tu en as, laisse revenir 3 min.','Verse la crème, sale, poivre et laisse mijoter 10 min à feu doux.','Sers avec des pâtes, du riz ou du pain.'] },
-  { title:'Pain perdu', time:15, tags:['anti-gaspi','gourmand'], desc:'La meilleure façon de sauver du pain rassis.',
-    uses:[ {re:/\bpain|baguette|brioche/, name:'Pain', frac:0.5, units:2}, {re:/oeuf/, name:'Œufs', units:2, frac:0.25}, {re:/\blait\b/, name:'Lait', frac:0.25, units:1}, {re:/beurre/, name:'Beurre', frac:0.05, units:1} ],
-    steps:['Bats les œufs avec le lait (et un peu de sucre).','Trempe les tranches de pain des deux côtés.','Fais-les dorer 2 min par face dans du beurre.','Sers tiède, nature ou avec de la confiture.'] },
+  // ---------- Gnocchis ----------
+  { title:'Gnocchis croustillants au beurre noisette', time:12, tags:['rapide','gourmand'],
+    desc:'Croustillants dehors, fondants dedans, nappés d’un beurre qui sent la noisette. Rien à voir avec des gnocchis bouillis.',
+    uses:[ ALL('gno','Gnocchis'), I('butter','Beurre',1,0.15), OPT('tom','Sauce tomate',1,0.25), OPT('cheese','Parmesan',1,0.15), OPT('garlic','Ail') ],
+    steps:['Poêle les gnocchis CRUS (pas d’eau !) dans un filet d’huile ou de beurre, à feu moyen-vif, 6 à 8 min en secouant de temps en temps.','Quand ils sont bien dorés, ajoute le beurre et laisse-le mousser jusqu’à ce qu’il devienne blond et sente la noisette (1 à 2 min).','Option : une cuillère de sauce tomate chaude au fond de l’assiette, les gnocchis par-dessus.','Sel, poivre, fromage râpé et c’est prêt.'],
+    tip:'Ne fais jamais bouillir des gnocchis du commerce : poêlés crus, ils deviennent croustillants comme des petites pommes de terre sautées.' },
+  { title:'Gnocchis à la sorrentina (tomate & fromage qui file)', time:20, tags:['gourmand'],
+    desc:'Le classique napolitain : gnocchis, sauce tomate et fromage fondu gratiné. Ultra réconfortant.',
+    uses:[ ALL('gno','Gnocchis'), I('tom','Sauce tomate',1,0.5), I('mozza','Mozzarella / fromage râpé',1,0.5), I('oil','Huile d’olive',0,0.05), OPT('garlic','Ail') ],
+    steps:['Fais chauffer la sauce tomate avec un filet d’huile (et une gousse d’ail écrasée) 5 min.','Poêle les gnocchis crus 5 min pour les dorer légèrement, puis mélange-les à la sauce.','Verse dans un plat, couvre de fromage.','Passe 5 min sous le grill du four (ou couvre la poêle 3 min) jusqu’à ce que ça file.'],
+    tip:'Laisse la sauce réduire jusqu’à ce qu’elle soit épaisse : sinon les gnocchis deviennent pâteux.' },
+  { title:'Gnocchis poulet, tomate & paprika', time:18, tags:['gourmand'],
+    desc:'Un vrai plat complet en une poêle : poulet doré, gnocchis croustillants, sauce tomate fumée.',
+    uses:[ I('gno','Gnocchis',1,0.5), I('chk','Poulet',2,0.5), I('tom','Sauce tomate',1,0.5), I('oil','Huile',0,0.05), OPT('spice','Paprika / épices'), OPT('onion','Oignon') ],
+    steps:['Coupe le poulet en dés, sale, poivre, paprika. Fais-le dorer 5 min dans l’huile, réserve.','Dans la même poêle, fais dorer les gnocchis crus 5 min.','Remets le poulet, ajoute la sauce tomate (et l’oignon émincé), laisse mijoter 3 min.','Goûte, ajuste en sel et sers bien chaud.'],
+    tip:'Ne lave pas la poêle entre le poulet et les gnocchis : les sucs du poulet donnent tout le goût à la sauce.' },
+  { title:'Gratin de gnocchis crème & jambon', time:22, tags:['gourmand'],
+    desc:'Le gratin du dimanche, mais en 20 minutes chrono.',
+    uses:[ ALL('gno','Gnocchis'), I('cream','Crème',1,0.5), I('cheese','Fromage râpé',1,0.3), OPT('ham','Jambon / lardons',2,0.5) ],
+    steps:['Préchauffe le four en mode grill à 220 °C.','Mélange les gnocchis crus avec la crème, le jambon en lanières, sel, poivre et une pincée de muscade si tu en as.','Verse dans un plat, couvre de fromage.','Enfourne 15 min, jusqu’à ce que ça soit doré et bouillonnant.'],
+    tip:'Les gnocchis cuisent directement dans la crème : pas besoin de les précuire.' },
+
+  // ---------- Pâtes ----------
+  { title:'Pâtes « alla vodka » (sauce tomate crémeuse)', time:15, tags:['rapide','gourmand'],
+    desc:'La sauce virale des restos italo-new-yorkais, version sans vodka : tomate, beurre, crème, parmesan.',
+    uses:[ I('pasta','Pâtes',1,0.25), I('tom','Sauce tomate',1,0.5), I('cream','Crème',1,0.25), I('butter','Beurre',1,0.1), OPT('cheese','Parmesan',1,0.15), OPT('garlic','Ail'), OPT('spice','Piment') ],
+    steps:['Lance les pâtes dans une grande eau bien salée.','Fais fondre le beurre, ajoute l’ail et le piment, puis la sauce tomate : laisse-la frire et épaissir 3–4 min.','Baisse le feu, ajoute la crème : la sauce devient rose orangé.','Ajoute les pâtes égouttées + une louche d’eau de cuisson + le parmesan, mélange fort 1 min.'],
+    tip:'Laisse la sauce tomate « frire » dans le beurre avant la crème : elle caramélise et devient beaucoup plus profonde.' },
+  { title:'Vraie carbonara (sans crème)', time:15, tags:['rapide','gourmand'],
+    desc:'La recette romaine : œufs, fromage, lardons croustillants. Crémeuse sans une goutte de crème.',
+    uses:[ I('pasta','Pâtes',1,0.25), I('egg','Œufs',3,0.5), I('ham','Lardons / bacon',2,0.5), I('cheese','Parmesan',1,0.25) ],
+    steps:['Fais cuire les pâtes. Pendant ce temps, fais griller les lardons à sec jusqu’à ce qu’ils croustillent.','Dans un bol, fouette 2 jaunes + 1 œuf entier avec le fromage râpé et beaucoup de poivre.','Égoutte les pâtes (garde une tasse d’eau de cuisson), mets-les dans la poêle des lardons, HORS DU FEU.','Verse les œufs et mélange vite en ajoutant un peu d’eau de cuisson jusqu’à une sauce crémeuse.'],
+    tip:'Tout se joue hors du feu : la chaleur des pâtes suffit à épaissir les œufs sans les transformer en omelette.' },
+  { title:'Pâtes beurre, citron & parmesan', time:12, tags:['rapide','gourmand'],
+    desc:'Trois ingrédients, une sauce soyeuse et pleine de peps. Le plat préféré des chefs le soir.',
+    uses:[ I('pasta','Pâtes',1,0.25), I('butter','Beurre',1,0.15), OPT('lemon','Citron',1,0.5), OPT('cheese','Parmesan',1,0.2), OPT('garlic','Ail') ],
+    steps:['Fais cuire les pâtes 1 min de moins que le paquet. Garde un grand verre d’eau de cuisson.','Dans la poêle, fais fondre le beurre avec le zeste de citron (et l’ail).','Ajoute les pâtes + un demi-verre d’eau de cuisson, mélange énergiquement : ça devient une sauce brillante.','Hors du feu : parmesan, jus de citron, poivre. Mélange encore et sers.'],
+    tip:'L’eau de cuisson pleine d’amidon + le beurre = une émulsion crémeuse. Secoue la poêle fort, c’est ça le secret.' },
+  { title:'Spaghetti aglio, olio e peperoncino', time:12, tags:['rapide','anti-gaspi'],
+    desc:'Le plat de minuit des Italiens : ail, huile d’olive, piment. Simple, mais addictif quand c’est bien fait.',
+    uses:[ I('pasta','Pâtes',1,0.25), I('oil','Huile d’olive',0,0.1), OPT('garlic','Ail',2,0.2), OPT('spice','Piment'), OPT('cheese','Parmesan',1,0.1) ],
+    steps:['Fais cuire les pâtes.','Pendant ce temps, mets l’huile et l’ail en fines lamelles dans une poêle FROIDE, puis chauffe doucement jusqu’à ce que l’ail soit juste blond. Ajoute le piment.','Ajoute les pâtes égouttées et une louche d’eau de cuisson, fais sauter 1 min pour lier.','Poivre, persil ou parmesan si tu en as.'],
+    tip:'Ail dans l’huile froide, puis feu doux : il parfume l’huile sans brûler (l’ail brûlé rend tout amer).' },
+  { title:'One-pot pasta tomate-mozza', time:15, tags:['rapide'],
+    desc:'Tout cuit dans une seule casserole, la sauce se fait toute seule. Zéro vaisselle.',
+    uses:[ I('pasta','Pâtes',1,0.25), I('tom','Sauce tomate',1,0.5), I('oil','Huile d’olive',0,0.05), OPT('onion','Oignon'), OPT('garlic','Ail'), OPT('mozza','Mozzarella / fromage',1,0.3), OPT('spinach','Épinards',1,0.3) ],
+    steps:['Dans une casserole : pâtes crues, sauce tomate, oignon et ail émincés, huile, sel, et de l’eau juste à hauteur (environ 2 fois le volume des pâtes).','Porte à ébullition et laisse cuire en remuant souvent, 10–12 min, jusqu’à ce que l’eau soit presque absorbée.','Ajoute le fromage (et les épinards) à la fin, couvre 1 min.','Mélange : c’est crémeux.'],
+    tip:'L’amidon des pâtes reste dans la sauce au lieu de partir à l’évier : c’est ce qui la rend crémeuse.' },
+  { title:'Penne poulet arrabbiata', time:20, tags:['gourmand'],
+    desc:'Pâtes, poulet doré et sauce tomate relevée à l’ail et au piment. Le plat complet qui tient au corps.',
+    uses:[ I('pasta','Pâtes',1,0.25), I('chk','Poulet',2,0.5), I('tom','Sauce tomate',1,0.5), I('oil','Huile d’olive',0,0.05), OPT('garlic','Ail'), OPT('spice','Piment'), OPT('cheese','Parmesan',1,0.1) ],
+    steps:['Lance les pâtes.','Coupe le poulet en lanières, sale, poivre et saisis-le 5–6 min à feu vif dans l’huile. Réserve.','Même poêle : ail + piment 30 s, puis la sauce tomate, 5 min à feu moyen.','Remets le poulet, ajoute les pâtes et un peu d’eau de cuisson, mélange. Parmesan par-dessus.'],
+    tip:'Saisis le poulet à feu VIF sans le remuer pendant 2 min : il dore au lieu de bouillir dans son jus.' },
+  { title:'Pâtes crème, champignons & ail', time:18, tags:['gourmand'],
+    desc:'Une sauce crémeuse et parfumée, façon bistrot.',
+    uses:[ I('pasta','Pâtes',1,0.25), I('mush','Champignons',3,0.5), I('cream','Crème',1,0.5), I('butter','Beurre',1,0.1), OPT('garlic','Ail'), OPT('cheese','Parmesan',1,0.1), OPT('ham','Lardons',2,0.3) ],
+    steps:['Lance les pâtes.','Fais dorer les champignons émincés dans le beurre à feu vif, SANS les saler au début (ils rendraient leur eau).','Ajoute l’ail, puis la crème, sel, poivre : 3 min de mijotage.','Mélange avec les pâtes et un peu d’eau de cuisson.'],
+    tip:'Sale les champignons seulement quand ils sont dorés : sinon ils rendent leur eau et bouillent.' },
+  { title:'Pâtes au thon, tomate & citron', time:15, tags:['rapide','anti-gaspi'],
+    desc:'Le placard qui devient un vrai plat : thon, sauce tomate, une pointe de citron.',
+    uses:[ I('pasta','Pâtes',1,0.25), I('tuna','Thon',1,0.5), I('tom','Sauce tomate',1,0.5), I('oil','Huile d’olive',0,0.05), OPT('onion','Oignon'), OPT('lemon','Citron',1,0.3) ],
+    steps:['Lance les pâtes.','Fais revenir l’oignon dans l’huile, ajoute la sauce tomate, 5 min.','Ajoute le thon égoutté en miettes, chauffe 1 min sans trop remuer.','Mélange avec les pâtes, un zeste ou un trait de citron, poivre.'],
+    tip:'Le citron à la fin réveille tout le plat : c’est la touche qui fait la différence avec la version cantine.' },
+  { title:'Gratin de pâtes à la béchamel maison', time:25, tags:['gourmand','anti-gaspi'],
+    desc:'Pour finir le lait et les fonds de paquets : béchamel express, fromage gratiné.',
+    uses:[ I('pasta','Pâtes',1,0.25), I('milk','Lait',1,0.5), I('butter','Beurre',1,0.1), I('flour','Farine',1,0.1), OPT('cheese','Fromage râpé',1,0.3), OPT('ham','Jambon',2,0.5) ],
+    steps:['Fais cuire les pâtes 2 min de moins que le paquet. Préchauffe le grill du four.','Béchamel : fais fondre le beurre, ajoute la farine, remue 1 min, puis verse le lait petit à petit en fouettant jusqu’à épaississement. Sel, poivre, muscade.','Mélange pâtes, béchamel, jambon. Verse dans un plat, couvre de fromage.','Grill 8–10 min jusqu’à ce que ce soit doré.'],
+    tip:'Verse le lait FROID sur le roux chaud en fouettant : aucune grumeau, garanti.' },
+
+  // ---------- Poulet ----------
+  { title:'Poulet croustillant miel-soja', time:20, tags:['gourmand'],
+    desc:'Façon street-food asiatique : morceaux croustillants, sauce sucrée-salée laquée.',
+    uses:[ I('chk','Poulet',2,0.5), I('soy','Sauce soja',1,0.1), I('oil','Huile',0,0.1), OPT('honey','Miel',1,0.1), OPT('flour','Farine / maïzena',1,0.05), OPT('garlic','Ail'), OPT('rice','Riz',1,0.25), OPT('sesame','Sésame') ],
+    steps:['Coupe le poulet en bouchées, enrobe-les légèrement de farine ou maïzena.','Fais-les dorer 6–7 min dans l’huile bien chaude jusqu’à ce qu’ils croustillent.','Mélange 2 c. à soupe de soja + 1 de miel (+ ail râpé), verse dans la poêle, laisse buller 1 min pour que ça laque.','Sers sur du riz, avec du sésame.'],
+    tip:'La fine couche de farine/maïzena fait tout : croustillant dehors, et la sauce accroche au lieu de couler.' },
+  { title:'Poulet aplati au beurre d’ail', time:15, tags:['rapide','gourmand'],
+    desc:'Un filet aplati cuit en 8 minutes, ultra juteux, arrosé de beurre à l’ail.',
+    uses:[ I('chk','Poulet',2,0.5), I('butter','Beurre',1,0.15), OPT('garlic','Ail'), OPT('lemon','Citron',1,0.3), OPT('potato','Pommes de terre',3,0.3) ],
+    steps:['Mets les filets entre deux feuilles de papier cuisson et aplatis-les à 1 cm avec le fond d’une casserole.','Sale, poivre et saisis 3–4 min par face dans un filet d’huile.','Ajoute le beurre et l’ail écrasé, et arrose le poulet avec le beurre mousseux à la cuillère pendant 1 min.','Un trait de citron, et laisse reposer 2 min avant de couper.'],
+    tip:'Aplatir le poulet = cuisson rapide et égale : fini le filet sec au bord et cru au milieu.' },
+  { title:'Poulet crémeux tomate & parmesan', time:22, tags:['gourmand'],
+    desc:'Le fameux « marry me chicken » : sauce crème-tomate-parmesan à tomber.',
+    uses:[ I('chk','Poulet',2,0.5), I('tom','Sauce tomate',1,0.25), I('cream','Crème',1,0.5), OPT('cheese','Parmesan',1,0.2), OPT('garlic','Ail'), OPT('pasta','Pâtes',1,0.25), OPT('spinach','Épinards',1,0.3) ],
+    steps:['Saisis les filets assaisonnés 5 min par face, réserve.','Même poêle : ail 30 s, puis 3 c. à soupe de sauce tomate, laisse frire 1 min.','Ajoute la crème et le parmesan, mélange jusqu’à ce que ce soit nappant (épinards si tu en as).','Remets le poulet 3–4 min dans la sauce. Sers avec des pâtes ou du pain.'],
+    tip:'Déglace les sucs du poulet avec la sauce tomate : tout le goût du fond de poêle part dans la sauce.' },
+  { title:'Curry de poulet coco express', time:20, tags:['gourmand'],
+    desc:'Un curry doux et parfumé, prêt avant le riz.',
+    uses:[ I('chk','Poulet',2,0.5), I('coco','Lait de coco',1,0.5), I('oil','Huile',0,0.05), OPT('spice','Curry / épices'), OPT('onion','Oignon'), OPT('tom','Sauce tomate',1,0.15), OPT('rice','Riz',1,0.25) ],
+    steps:['Lance le riz.','Fais revenir l’oignon dans l’huile, ajoute le curry et fais-le griller 30 s.','Ajoute le poulet en dés, fais dorer 4 min, puis le lait de coco (+ 2 c. de sauce tomate). Laisse mijoter 10 min.','Sel, et un trait de citron si tu en as.'],
+    tip:'Fais griller les épices 30 s dans l’huile avant le liquide : elles libèrent 2 fois plus d’arôme.' },
+  { title:'Poulet pané maison (façon tonkatsu)', time:22, tags:['gourmand'],
+    desc:'Une panure dorée et craquante, bien meilleure que n’importe quel nugget.',
+    uses:[ I('chk','Poulet',2,0.5), I('egg','Œuf',1,0.25), I('crumbs','Chapelure / corn flakes',1,0.3), I('oil','Huile',0,0.15), OPT('flour','Farine',1,0.05), OPT('rice','Riz',1,0.25) ],
+    steps:['Aplatis légèrement les filets.','Passe-les dans la farine, puis l’œuf battu, puis la chapelure (ou des corn flakes écrasés).','Fais-les dorer 4 min par face dans un bon fond d’huile à feu moyen.','Égoutte sur du papier, sale tout de suite. Sers avec du riz et une sauce (soja, ketchup-mayo…).'],
+    tip:'Sale dès la sortie de la poêle, quand c’est encore brûlant : le sel accroche et la panure reste croustillante.' },
+  { title:'Quesadillas poulet-fromage', time:12, tags:['rapide','gourmand'],
+    desc:'Galettes croustillantes, fromage fondu, poulet épicé. Parfait devant une série.',
+    uses:[ I('tortilla','Tortillas',2,0.5), I('mozza','Fromage râpé',1,0.3), OPT('chk','Poulet',1,0.3), OPT('spice','Paprika / cumin'), OPT('tom','Sauce tomate',1,0.1), OPT('avocado','Avocat') ],
+    steps:['Fais sauter le poulet en petits dés avec paprika/cumin (ou utilise un reste).','Sur une moitié de tortilla : fromage, poulet, encore du fromage. Replie.','Fais dorer à sec dans une poêle, 2 min par face, en appuyant avec une spatule.','Coupe en triangles, sers avec de la sauce tomate ou de l’avocat écrasé.'],
+    tip:'Fromage en bas ET en haut de la garniture : il colle les deux faces et rien ne tombe.' },
+
+  // ---------- Œufs ----------
+  { title:'Shakshuka (œufs pochés à la tomate épicée)', time:15, tags:['rapide','anti-gaspi'],
+    desc:'Le brunch du Moyen-Orient : œufs coulants dans une sauce tomate épicée, à saucer avec du pain.',
+    uses:[ I('egg','Œufs',3,0.5), I('tom','Sauce tomate',1,0.5), I('oil','Huile d’olive',0,0.05), OPT('onion','Oignon'), OPT('veg','Poivron / légumes',1,0.3), OPT('spice','Cumin / paprika'), OPT('bread','Pain',2,0.3), OPT('cheese','Feta',1,0.2) ],
+    steps:['Fais revenir oignon et poivron émincés dans l’huile 4 min, ajoute cumin/paprika.','Verse la sauce tomate, laisse épaissir 3 min.','Creuse 3 puits, casse un œuf dans chacun, sale, couvre.','5–6 min à feu doux : blancs pris, jaunes coulants. Feta et pain grillé.'],
+    tip:'Couvre la poêle : la vapeur cuit le dessus des blancs sans trop cuire les jaunes.' },
+  { title:'Omelette soufflée au fromage', time:10, tags:['rapide','gourmand'],
+    desc:'Une omelette haute et mousseuse comme un nuage. Bluffant pour 3 œufs.',
+    uses:[ I('egg','Œufs',3,0.5), I('butter','Beurre',1,0.05), OPT('cheese','Fromage',1,0.2), OPT('ham','Jambon',1,0.3), OPT('milk','Lait',1,0.05) ],
+    steps:['Sépare les blancs des jaunes. Monte les blancs en neige ferme avec une pincée de sel.','Mélange les jaunes avec le fromage râpé et le poivre, puis incorpore délicatement les blancs.','Verse dans une poêle beurrée à feu doux, couvre, 4–5 min.','Garnis de jambon, plie en deux, sers immédiatement.'],
+    tip:'Les blancs en neige font gonfler l’omelette du double. Feu doux et couvercle, sinon le dessous brûle.' },
+  { title:'Frittata vide-frigo', time:20, tags:['anti-gaspi','gourmand'],
+    desc:'L’omelette épaisse à l’italienne qui sauve tous les restes du frigo.',
+    uses:[ I('egg','Œufs',4,0.6), I('oil','Huile',0,0.05), OPT('veg','Légumes',1,0.5), OPT('potato','Pommes de terre',2,0.3), OPT('cheese','Fromage',1,0.25), OPT('ham','Jambon / lardons',2,0.3), OPT('milk','Lait',1,0.05) ],
+    steps:['Fais revenir les restes (légumes, pommes de terre cuites, lardons…) dans l’huile 5 min.','Bats les œufs avec un trait de lait, sel, poivre et fromage, verse sur la garniture.','Cuis à feu doux 8 min sans toucher, couvert.','Finis 2 min sous le grill du four (ou retourne avec une assiette). Se mange chaud ou froid.'],
+    tip:'Feu doux et patience : une frittata se cuit lentement, comme un gâteau, pour rester moelleuse.' },
+  { title:'Œufs cocotte crème & tomate', time:14, tags:['rapide','anti-gaspi'],
+    desc:'Des œufs fondants posés sur un lit de tomate et de crème, à manger avec des mouillettes.',
+    uses:[ I('egg','Œufs',2,0.25), I('tom','Sauce tomate',1,0.25), I('butter','Beurre',1,0.05), OPT('cream','Crème',1,0.1), OPT('cheese','Fromage',1,0.1), OPT('bread','Pain',2,0.3) ],
+    steps:['Préchauffe le four à 180 °C (ou utilise une petite poêle couverte).','Beurre des ramequins, mets 2 cuillères de sauce tomate et une de crème au fond.','Casse un œuf par-dessus, sel, poivre, fromage.','10 min au four : le blanc doit être pris, le jaune coulant.'],
+    tip:'Pose les ramequins dans un plat avec 1 cm d’eau chaude (bain-marie) : cuisson douce et parfaite.' },
+  { title:'Croque-monsieur à la poêle', time:10, tags:['rapide','gourmand'],
+    desc:'Croustillant, fondant, prêt en 10 minutes sans allumer le four.',
+    uses:[ I('bread','Pain de mie',4,0.3), I('ham','Jambon',2,0.3), I('cheese','Fromage',1,0.2), I('butter','Beurre',1,0.1), OPT('mustard','Moutarde'), OPT('egg','Œuf (croque-madame)',1,0.2) ],
+    steps:['Beurre les tranches sur la face extérieure.','Côté intérieur : un peu de moutarde, jambon, fromage. Referme.','Poêle à feu moyen, couvercle, 3 min par face en appuyant.','Option croque-madame : un œuf au plat par-dessus.'],
+    tip:'Le couvercle fait fondre le fromage avant que le pain ne brûle.' },
+
+  // ---------- Riz & nouilles ----------
+  { title:'Riz sauté façon cantonais', time:15, tags:['rapide','anti-gaspi'],
+    desc:'Le riz du traiteur chinois, en mieux et en 15 min.',
+    uses:[ I('rice','Riz',1,0.25), I('egg','Œufs',2,0.25), I('oil','Huile',0,0.05), OPT('soy','Sauce soja',1,0.05), OPT('peas','Petits pois',1,0.3), OPT('ham','Jambon',2,0.3), OPT('onion','Oignon') ],
+    steps:['Utilise du riz cuit FROID (idéalement de la veille).','Brouille les œufs à feu vif dans l’huile, réserve.','Fais sauter oignon, petits pois, jambon 2 min, puis le riz 3 min en l’écrasant bien.','Remets les œufs, sauce soja, mélange à feu vif.'],
+    tip:'Riz froid de la veille = grains secs qui ne collent pas. C’est LA règle du riz sauté.' },
+  { title:'Risotto express au parmesan', time:25, tags:['gourmand'],
+    desc:'Crémeux, réconfortant, et beaucoup plus facile qu’on le croit.',
+    uses:[ I('rice','Riz',1,0.25), I('butter','Beurre',1,0.15), OPT('onion','Oignon / échalote'), OPT('cheese','Parmesan',1,0.25), OPT('mush','Champignons',3,0.4), OPT('chk','Poulet',1,0.3) ],
+    steps:['Fais revenir l’oignon dans un peu de beurre, ajoute le riz cru et nacre-le 1 min.','Ajoute de l’eau chaude (ou bouillon) louche par louche, en remuant, pendant 16–18 min.','Hors du feu : le reste du beurre bien froid + le parmesan. Mélange vigoureusement.','Couvre 2 min avant de servir.'],
+    tip:'Le beurre froid et le parmesan ajoutés HORS du feu (la « mantecatura ») donnent la texture crémeuse.' },
+  { title:'Nouilles sautées œuf & soja', time:12, tags:['rapide'],
+    desc:'Façon wok de rue : nouilles caramélisées, œuf, sauce soja.',
+    uses:[ I('noodle','Nouilles',1,0.5), I('egg','Œufs',2,0.25), I('soy','Sauce soja',1,0.1), I('oil','Huile',0,0.05), OPT('garlic','Ail'), OPT('veg','Légumes',1,0.3), OPT('chk','Poulet',1,0.3) ],
+    steps:['Cuis les nouilles, égoutte et passe-les sous l’eau froide.','Wok/poêle très chaude : ail et légumes 2 min, pousse sur le côté et brouille les œufs.','Ajoute les nouilles et 2 c. de soja (+ 1 c. de sucre ou miel), fais sauter 2 min à feu vif.','Sésame, oignon vert si tu en as.'],
+    tip:'Poêle brûlante et peu de choses à la fois : les nouilles doivent griller, pas étuver.' },
+  { title:'Bowl saumon façon poke', time:15, tags:['rapide','gourmand'],
+    desc:'Riz, saumon mariné soja-citron, avocat : l’effet restaurant hawaïen.',
+    uses:[ I('salmon','Saumon',1,0.5), I('rice','Riz',1,0.25), OPT('soy','Sauce soja',1,0.05), OPT('avocado','Avocat',1,0.5), OPT('lemon','Citron',1,0.3), OPT('sesame','Sésame') ],
+    steps:['Fais cuire le riz (assaisonné d’un trait de vinaigre et sucre si tu as).','Coupe le saumon en dés et marine-le 5 min dans soja + citron (ou poêle-le 2 min par face s’il n’est pas extra-frais).','Coupe l’avocat.','Dresse : riz, saumon, avocat, sésame.'],
+    tip:'Pour manger le saumon cru, il doit être « qualité sashimi » ou avoir été congelé avant : sinon, une poêle rapide.' },
+
+  // ---------- Viande & pommes de terre ----------
+  { title:'Smash burger à la poêle', time:15, tags:['gourmand'],
+    desc:'Steak écrasé ultra fin, bords caramélisés, fromage fondu. Meilleur qu’au fast-food.',
+    uses:[ I('mince','Steak haché',2,0.5), OPT('bread','Pain / buns',2,0.3), OPT('cheese','Cheddar / fromage',1,0.2), OPT('onion','Oignon'), OPT('mustard','Moutarde') ],
+    steps:['Forme des boules de viande, sans les tasser.','Poêle BRÛLANTE sans matière grasse : pose une boule et écrase-la très fine avec une spatule (ou le fond d’une casserole).','Sale, poivre, 2 min sans toucher, retourne, pose le fromage, 1 min.','Dans le pain toasté avec oignon et sauce.'],
+    tip:'Plus c’est écrasé et plus la poêle est chaude, plus la croûte caramélisée est grande : c’est là qu’est le goût.' },
+  { title:'Pommes de terre sautées croustillantes', time:25, tags:['gourmand','anti-gaspi'],
+    desc:'Croustillantes à l’extérieur, fondantes dedans, avec ail et herbes.',
+    uses:[ I('potato','Pommes de terre',4,0.5), I('oil','Huile',0,0.1), OPT('garlic','Ail'), OPT('onion','Oignon'), OPT('ham','Lardons',2,0.3), OPT('egg','Œuf au plat',1,0.2) ],
+    steps:['Coupe les pommes de terre en cubes, précuis-les 7 min dans l’eau salée.','Égoutte et laisse-les sécher 2 min à l’air (secoue pour abîmer les bords).','Fais-les dorer 10 min dans l’huile bien chaude sans trop remuer.','Ajoute ail (et lardons) les 2 dernières minutes. Un œuf au plat par-dessus = repas complet.'],
+    tip:'Précuire puis bien sécher : ce sont les bords « abîmés » qui deviennent ultra croustillants.' },
+
+  // ---------- Sucré ----------
+  { title:'Pancakes épais et moelleux', time:20, tags:['gourmand','anti-gaspi'],
+    desc:'Les pancakes américains bien gonflés. Parfait pour finir le lait.',
+    uses:[ I('flour','Farine',1,0.15), I('egg','Œuf',1,0.15), I('milk','Lait',1,0.25), I('butter','Beurre',1,0.05), OPT('sugar','Sucre',1,0.05), OPT('honey','Miel / sirop',1,0.1), OPT('choco','Chocolat',1,0.2) ],
+    steps:['Mélange 150 g de farine, 1 c. de sucre, 1 sachet de levure (ou 1 c. de bicarbonate), une pincée de sel.','Ajoute l’œuf, 20 cl de lait et le beurre fondu : mélange juste assez (quelques grumeaux, c’est normal).','Laisse reposer 5 min.','Petites louches dans une poêle peu graissée, à feu moyen : retourne quand des bulles apparaissent.'],
+    tip:'Ne mélange pas trop la pâte : des grumeaux = pancakes épais et moelleux. Trop fouettée = galettes plates.' },
+  { title:'Pain perdu caramélisé', time:12, tags:['anti-gaspi','gourmand'],
+    desc:'Le pain rassis transformé en dessert de brasserie, croûte caramel.',
+    uses:[ I('bread','Pain',2,0.5), I('egg','Œufs',2,0.25), I('milk','Lait',1,0.25), I('butter','Beurre',1,0.1), OPT('sugar','Sucre',1,0.05) ],
+    steps:['Bats les œufs avec le lait et un peu de sucre (cannelle si tu as).','Trempe les tranches 20 s de chaque côté.','Poêle : beurre, puis saupoudre de sucre, pose le pain.','2 min par face jusqu’à ce que le sucre caramélise.'],
+    tip:'Le sucre dans le beurre chaud, juste avant le pain : il fond et forme une croûte caramel croquante.' },
+  { title:'Mug cake chocolat fondant', time:5, tags:['rapide','gourmand'],
+    desc:'Un gâteau au chocolat cœur coulant… en 1 minute au micro-ondes.',
+    uses:[ I('choco','Chocolat',1,0.2), I('egg','Œuf',1,0.15), I('butter','Beurre',1,0.05), OPT('flour','Farine',1,0.02), OPT('sugar','Sucre',1,0.03) ],
+    steps:['Dans un grand mug : fais fondre 40 g de chocolat + 20 g de beurre au micro-ondes 30 s.','Ajoute l’œuf, 1 c. à soupe de sucre et 1 c. à soupe de farine, mélange.','Micro-ondes 50–60 s (900 W).','Laisse reposer 1 min : le cœur reste fondant.'],
+    tip:'Arrête la cuisson quand le centre est encore un peu brillant : il finit de cuire hors du micro-ondes.' },
 ];
 
 // Si un ingrédient principal est choisi et qu'il correspond, il est toujours pris en priorité
@@ -1333,9 +1595,26 @@ function passesFilter(r, filter, gaspi){
 const useOf = (it, spec) => { const pv = previewUse(it, spec); return { itemId: it.id, name: it.name, icon: it.icon, photo: it.photo, spec, amount: pv.amount, _pv: pv }; };
 
 // Toutes les recettes possibles avec le stock, triées de la plus pertinente à la moins pertinente
+// Pénalité « déjà vu récemment » (historique gardé dans la sauvegarde) pour que les idées tournent vraiment
+function recencyPenalty(title){
+  const t = norm(title), now = Date.now(); let p = 0;
+  for (const r of state.recent || []){
+    if (r.t !== t) continue;
+    const days = (now - r.at) / 86400000;
+    if (r.cooked && days < 7) p += 8;          // cuisiné cette semaine : on évite
+    else if (!r.cooked && days < 3) p += 2.5;  // juste montré : on le fait passer derrière
+  }
+  return Math.min(p, 12);
+}
+function rememberRecipes(list, cooked = false){
+  const now = Date.now();
+  state.recent = (state.recent || []).concat(list.map(r => ({ t: norm(r.title), at: now, cooked }))).filter(r => now - r.at < 14 * 86400000).slice(-60);
+  save();
+}
+
+// Toutes les recettes possibles avec le stock, notées (pertinence + un peu de hasard + fraîcheur)
 function allLocalRecipes(filter, mainId){
   const main = mainId ? getItem(mainId) : null;
-  const jitter = () => 0;
   const out = [];
   for (const r of LOCAL_RECIPES){
     const used = new Set(); const uses = []; const missing = []; let req = 0, have = 0, gaspi = 0;
@@ -1348,36 +1627,39 @@ function allLocalRecipes(filter, mainId){
     if (have === 0 || missing.length > 1 || (missing.length === 1 && req <= 2)) continue;
     if (main && !used.has(main.id)) continue;               // doit tourner autour de l'ingrédient principal
     if (!passesFilter(r, filter, gaspi)) continue;
-    const score = have * 2 - missing.length * 4 + gaspi * (filter === 'antigaspi' ? 2 : 0.6) + jitter(r.title) + 10;
-    out.push({ title:r.title, time:r.time, tags:r.tags, desc:r.desc, uses, missing, steps:r.steps, score, mainId: main ? main.id : null });
+    const base = uses.find(u => !u.spec.opt);
+    const score = 10 + have * 1.5 - missing.length * 5 + gaspi * (filter === 'antigaspi' ? 2 : 0.4) + Math.random() * 6 - recencyPenalty(r.title);
+    out.push({ title:r.title, time:r.time, tags:r.tags, desc:r.desc, tip:r.tip, uses, missing, steps:r.steps, score, mainId: main ? main.id : null, baseId: base ? base.itemId : null });
   }
-  // Recettes « sur mesure » : autour de l'ingrédient principal, ou sinon autour de chaque base du stock
-  // (protéines, œufs, féculents) pour avoir beaucoup plus de variété
-  const centers = main ? [main] : state.items.filter(isBase);
+  // Recettes « sur mesure » : seulement autour d'un ingrédient principal choisi,
+  // ou en secours quand le carnet trouve trop peu de recettes avec ce stock
+  const centers = main ? [main] : (out.length < 4 ? state.items.filter(isBase) : []);
   for (const c of centers){
     for (const g of genericRecipes(c)){
       if (out.some(o => norm(o.title) === norm(g.title))) continue;
       const gaspi = g.uses.reduce((s, u) => s + gaspiScore(getItem(u.itemId), u._pv), 0);
       if (!passesFilter(g, filter, gaspi)) continue;
-      out.push({ ...g, score: gaspi * (filter === 'antigaspi' ? 2 : 0.6) + g.uses.length, mainId: main ? main.id : null });
+      out.push({ ...g, score: gaspi * (filter === 'antigaspi' ? 2 : 0.4) + g.uses.length + Math.random() * 3 - recencyPenalty(g.title), mainId: main ? main.id : null, baseId: c.id });
     }
   }
   return out.sort((a,b) => b.score - a.score);
 }
 
-// 3 recettes en écartant celles déjà montrées (« Autres idées ») ; quand on a fait le tour, on recommence
+// 3 recettes variées (pas 3 plats de pâtes), en écartant celles déjà montrées ; quand on a fait le tour, on recommence
 function localRecipes(filter, seen, mainId){
   const all = allLocalRecipes(filter, mainId);
   const seenSet = seen instanceof Set ? seen : new Set();
   let fresh = all.filter(r => !seenSet.has(norm(r.title)));
   let cycled = false;
   if (!fresh.length && all.length){ fresh = all; cycled = true; }
-  const pick = fresh.slice(0, 3);
-  if (pick.length < 3) for (const r of all) { if (pick.length >= 3) break; if (!pick.includes(r)) pick.push(r); }
+  const pick = [];
+  const bases = new Set();
+  for (const r of fresh){ if (pick.length >= 3) break; if (!mainId && r.baseId && bases.has(r.baseId)) continue; pick.push(r); bases.add(r.baseId); }
+  for (const r of fresh){ if (pick.length >= 3) break; if (!pick.includes(r)) pick.push(r); }
+  for (const r of all){ if (pick.length >= 3) break; if (!pick.includes(r)) pick.push(r); }
   pick.cycled = cycled; pick.total = all.length;
   return pick;
 }
-
 /* ---------- Recettes « sur mesure » autour d'un ingrédient principal (mode sans IA) ---------- */
 function genericRecipes(main){
   const lc = s => s.charAt(0).toLowerCase() + s.slice(1);
@@ -1459,7 +1741,7 @@ function genericRecipes(main){
 const RECIPE_SCHEMA = {
   type:'object', additionalProperties:false, required:['recipes'],
   properties:{ recipes:{ type:'array', items:{ type:'object', additionalProperties:false,
-    required:['title','time_min','tags','description','ingredients','missing','steps'],
+    required:['title','time_min','tags','description','ingredients','missing','steps','tip'],
     properties:{
       title:{ type:'string' }, time_min:{ type:'integer' },
       tags:{ type:'array', items:{ type:'string', enum:['rapide','anti-gaspi','gourmand'] } },
@@ -1469,6 +1751,7 @@ const RECIPE_SCHEMA = {
         properties:{ item_id:{type:'string'}, name:{type:'string'}, amount_text:{type:'string'}, units_used:{type:'number'}, fraction_used:{type:'number'} } } },
       missing:{ type:'array', items:{ type:'string' } },
       steps:{ type:'array', items:{ type:'string' } },
+      tip:{ type:'string' },
     } } } },
 };
 const FILTER_TEXT = {
@@ -1488,7 +1771,9 @@ Les 3 recettes DOIVENT être des plats principaux construits autour de cet alime
 ${inv}${mainRule}
 
 Propose exactement 3 idées de recettes réalisables principalement avec ce stock. ${FILTER_TEXT[filter]}
-Les 3 recettes doivent être vraiment différentes entre elles (technique, style, cuisine du monde…).${avoid.length ? `
+QUI JE SUIS : un étudiant qui a souvent peu de temps (vise 10 à 25 min, 30 max), une cuisine simple (plaques, poêle, casserole, micro-ondes, parfois un four) et un petit budget, MAIS je veux manger des plats vraiment bons, pas des trucs basiques ou tristes.
+Donc : pas de « pâtes au beurre » ou « omelette nature » sans intérêt. Pense aux plats de bistrot, street-food et cuisines du monde (italienne, asiatique, mexicaine, orientale…) faisables avec mon stock, avec une technique simple qui change tout (beurre noisette, sucs déglacés, émulsion à l'eau de cuisson, épices grillées, gratiné, croustillant à la poêle…).
+Les 3 recettes doivent être vraiment différentes entre elles (base, technique, style).${avoid.length ? `
 Je les ai déjà vues, NE LES REPROPOSE PAS (ni des variantes trop proches) : ${avoid.join(' ; ')}.` : ''}
 Je dispose toujours de sel, poivre, eau et épices de base : ne les mets ni dans ingredients ni dans missing.
 
@@ -1498,11 +1783,12 @@ Règles :
 - tags : parmi rapide, anti-gaspi, gourmand.
 - time_min : durée totale réaliste en minutes.
 - steps : 3 à 6 étapes courtes et simples, au tutoiement.
-- description : une phrase appétissante.
+- description : une phrase appétissante qui donne envie.
+- tip : l'astuce de chef qui fait la différence pour cette recette (une phrase concrète).
 Réponds en français.`;
   const out = await callClaude({ content: prompt, schema: RECIPE_SCHEMA, effort:'medium' });
   const recipes = (out.recipes || []).slice(0, 3).map(r => ({
-    title: r.title, time: r.time_min, tags: r.tags || [], desc: r.description, steps: r.steps || [], missing: r.missing || [],
+    title: r.title, time: r.time_min, tags: r.tags || [], desc: r.description, steps: r.steps || [], missing: r.missing || [], tip: r.tip || '',
     mainId: main ? main.id : null,
     uses: (r.ingredients || []).map(g => {
       const it = getItem(g.item_id) || state.items.find(i => norm(i.name) === norm(g.name));
@@ -1548,14 +1834,15 @@ function openRecipes(opts = {}){
     const list = $('#recList', S.body);
     if (!state.items.length){ list.innerHTML = '<div class="empty">Ta cuisine est vide… Ajoute quelques aliments d’abord ! 🛒</div>'; return; }
     const key = `${filter}|${[...seen].join(",")}|${mainId}|${snapshot()}`;
-    let recipes = recipeCache.get(key);
+    // Carnet local : tiré au hasard à chaque ouverture (pas de cache). IA : cache pour ne pas repayer un appel identique.
+    let recipes = hasKey() ? recipeCache.get(key) : null;
     if (!recipes){
       if (hasKey()){
         list.innerHTML = '<div class="skeleton"></div><div class="skeleton" style="animation-delay:.15s"></div><div class="skeleton" style="animation-delay:.3s"></div>';
-        try { recipes = await aiRecipes(filter, mainId, [...seen]); }
+        try { recipes = await aiRecipes(filter, mainId, [...new Set([...seen, ...(state.recent || []).slice(-15).map(r => r.t)])]); }
         catch(err){ if (!S.layer.isConnected || token !== loadToken) return; list.innerHTML = `<div class="notice err">${esc(err.message)}</div><div class="notice demo">Voici des idées du carnet intégré en attendant :</div>`; recipes = localRecipes(filter, seen, mainId); current = recipes; list.insertAdjacentHTML('beforeend', recipes.map(recipeCard).join('')); bindCards(list, recipes); return; }
+        recipeCache.set(key, recipes);
       } else recipes = localRecipes(filter, seen, mainId);
-      recipeCache.set(key, recipes);
     }
     if (!S.layer.isConnected || token !== loadToken) return;
     if (!recipes.length){
@@ -1574,6 +1861,7 @@ function openRecipes(opts = {}){
     }
     list.innerHTML = info + recipes.map(recipeCard).join('');
     bindCards(list, recipes);
+    rememberRecipes(recipes);
   };
   const bindCards = (list, recipes) => {
     $$('[data-cook]', list).forEach(b => b.onclick = () => openCook(recipes[+b.dataset.cook], () => { S.close(); }));
@@ -1596,6 +1884,7 @@ function recipeCard(r, i){
       ${r.missing.map(m => `<div class="r-ing missing">${mini(guessIcon(m), m)}<b>${esc(m)}</b><span>manque</span></div>`).join('')}
     </div>
     <ol class="steps">${r.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+    ${r.tip ? `<div class="tip"><b>💡 L’astuce qui change tout :</b> ${esc(r.tip)}</div>` : ''}
     <div class="r-actions">
       <button class="btn primary" data-cook="${i}">🍳 J’ai cuisiné ça</button>
       ${r.missing.length ? `<button class="btn small" data-shop="${i}">🛒 Ajouter ce qui manque</button>` : ''}
@@ -1623,6 +1912,7 @@ function openCook(recipe, after){
       if (pv.removed){ state.items = state.items.filter(x => x.id !== it.id); if (toShop) addToShopping(it.name); done++; }
       else { if (it.mode === 'units') it.qty = pv.after; else it.frac = pv.after; upd++; }
     });
+    rememberRecipes([recipe], true);
     commit(); S.close(); after && after();
     toast(`🍳 Stock mis à jour : ${upd} modifié${upd>1?'s':''}, ${done} terminé${done>1?'s':''}`, { action:'Annuler', onAction: () => restore(snap) });
   };
@@ -1677,6 +1967,9 @@ function openSettings(){
       <h2>Réglages</h2>
       <p class="sub">Tout est stocké uniquement dans ce navigateur.</p>
 
+      <div class="field-label">Apparence</div>
+      <div class="seg theme-seg">${Object.entries(THEMES).map(([k,l]) => `<button data-x="theme" data-v="${k}" class="${(state.settings.theme||'dark')===k?'on':''}">${l}</button>`).join('')}</div>
+
       <div class="field-label">Clé API Claude (Anthropic)</div>
       <div class="key-row">
         <input class="input" id="sKey" type="password" placeholder="sk-ant-…" value="${esc(state.settings.apiKey)}" autocomplete="off" spellcheck="false">
@@ -1718,6 +2011,10 @@ function openSettings(){
     const k = $('#sKey', S.body), m = $('#sModel', S.body);
     switch (x.dataset.x){
       case 'show': k.type = k.type === 'password' ? 'text' : 'password'; break;
+      case 'theme':
+        state.settings.theme = x.dataset.v; applyTheme(); save();
+        $$('.theme-seg button', S.body).forEach(b => b.classList.toggle('on', b === x));
+        break;
       case 'saveKey':
         state.settings.apiKey = k.value.trim(); state.settings.model = m.value.trim() || DEFAULT_MODEL; commit();
         paint(state.settings.apiKey ? '<div class="notice ok">✅ Clé enregistrée. La vraie reconnaissance photo et les recettes IA sont activées.</div>' : '<div class="notice demo">Clé vide : mode démo.</div>');
