@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF4E6">
+<title>Ma Cuisine</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='24' width='44' height='30' rx='8' fill='%23FF6B4A'/%3E%3Crect x='6' y='20' width='52' height='8' rx='4' fill='%23E2553A'/%3E%3Crect x='28' y='12' width='8' height='8' rx='3' fill='%23E2553A'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#FFF4E6; --ink:#2A2433; --muted:#7A6F80; --line:#EFE4D8; --card:#fff;
+  --accent:#FF6B4A; --accent-d:#D9502F; --sun:#FFC94A; --sun-d:#DDA21C;
+  --mint:#CDEFE6; --mint-d:#8FD3C2; --wood:#E9B27C; --wood-d:#C98A52; --ice:#DCEEFF; --ice-d:#93C3EE;
+  --danger:#E5484D; --danger-d:#B8323A; --ok:#2BA36B;
+  --shadow:0 14px 34px -16px rgba(80,40,10,.45);
+  --stk-filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(1.5px 1.5px 0 #fff) drop-shadow(-1.5px -1.5px 0 #fff) drop-shadow(1.5px -1.5px 0 #fff) drop-shadow(-1.5px 1.5px 0 #fff) drop-shadow(0 5px 6px rgba(60,30,20,.28));
+  --stk-filter-sm:drop-shadow(1.3px 0 0 #fff) drop-shadow(-1.3px 0 0 #fff) drop-shadow(0 1.3px 0 #fff) drop-shadow(0 -1.3px 0 #fff) drop-shadow(0 2px 2px rgba(60,30,20,.3));
+  font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);min-height:100dvh;-webkit-tap-highlight-color:transparent;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+body.locked{overflow:hidden}
+button{font:inherit;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- Header ---------- */
+.topbar{max-width:900px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px 6px;display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;flex:none;filter:var(--stk-filter-sm)}
+.brand h1{margin:0;font-size:24px;letter-spacing:-.02em;line-height:1}
+.brand p{margin:3px 0 0;color:var(--muted);font-size:13.5px;font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:800;vertical-align:1px}
+.pill.demo{background:#FFE9C7;color:#9A5B00}
+.pill.ai{background:#DDF5E8;color:#1D7A4D}
+.top-actions{margin-left:auto;display:flex;gap:8px}
+.icon-btn{position:relative;width:44px;height:44px;border-radius:14px;border:0;background:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 0 var(--line),0 8px 18px -12px rgba(80,40,10,.5);transition:transform .15s}
+.icon-btn:hover{transform:translateY(-1px)}
+.icon-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.icon-btn svg{width:22px;height:22px}
+.icon-btn .dot{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:800;display:grid;place-items:center;border:2px solid var(--bg)}
+
+/* ---------- Kitchen scene ---------- */
+.scene-wrap{max-width:900px;margin:0 auto;padding:6px 14px 0}
+.kitchen{position:relative;border-radius:30px;padding:18px 18px 26px;display:grid;grid-template-columns:1.18fr 1fr;grid-template-rows:minmax(160px,auto) 86px minmax(128px,auto);gap:14px 16px;
+  background-color:#FCE7D2;
+  background-image:linear-gradient(rgba(255,255,255,.55) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.55) 2px,transparent 2px);
+  background-size:30px 30px;box-shadow:var(--shadow);overflow:hidden}
+.kitchen::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:repeating-linear-gradient(90deg,#C98A52 0 40px,#B97A44 40px 80px)}
+.zone-tile{position:relative;border:0;cursor:pointer;padding:0;text-align:left;transition:transform .2s cubic-bezier(.3,1.4,.5,1),filter .2s;outline-offset:4px}
+.zone-tile:hover{transform:translateY(-4px) rotate(-.4deg)}
+.zone-tile:active{transform:scale(.98)}
+.zone-tile:focus-visible{outline:3px solid var(--accent)}
+.zone-tile.bump{animation:bump .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.05) rotate(1deg)}100%{transform:scale(1)}}
+.zone-label{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:#fff;padding:6px 8px 6px 13px;border-radius:999px;font-weight:800;font-size:14.5px;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.08);display:flex;align-items:center;gap:7px;z-index:2}
+.zone-label b{background:var(--ink);color:#fff;min-width:24px;height:24px;border-radius:999px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+.mini{width:34px;height:34px;display:inline-block;transform:rotate(var(--r,0deg))}
+.mini svg{width:100%;height:100%;filter:var(--stk-filter-sm);display:block}
+.more{font-weight:800;font-size:12px;background:rgba(255,255,255,.85);padding:3px 7px;border-radius:999px;align-self:center}
+.empty-hint{font-weight:700;font-size:12.5px;color:rgba(0,0,0,.35);align-self:center;font-style:italic}
+
+.placards{grid-column:1;grid-row:1;background:var(--wood);border-radius:16px;padding:10px 10px 46px;display:grid;grid-template-columns:1fr 1fr;gap:8px;box-shadow:inset 0 -6px 0 var(--wood-d),0 10px 18px -12px rgba(80,40,10,.6)}
+.cab-door{position:relative;background:#F4C796;border-radius:10px;padding:9px;box-shadow:inset 0 0 0 3px #E0A466}
+.glass{height:100%;min-height:92px;border-radius:7px;background:linear-gradient(150deg,rgba(255,255,255,.75),rgba(255,255,255,.4));display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:4px;padding:6px}
+.knob{position:absolute;bottom:8px;width:9px;height:9px;border-radius:50%;background:#8A5A30}
+.cab-door:first-child .knob{right:6px}.cab-door:last-child .knob{left:6px}
+
+.counter{grid-column:1;grid-row:2;position:relative;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px}
+.counter::after{content:"";position:absolute;left:-18px;right:-8px;bottom:-14px;height:16px;background:#F7F1EA;border-radius:4px;box-shadow:0 5px 0 #D9CDBF}
+.counter svg{position:relative;z-index:1;height:78px;width:auto}
+.lower{grid-column:1;grid-row:3;display:grid;grid-template-columns:1.25fr 1fr;gap:8px;margin-top:12px}
+.oven{background:#3A3445;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.oven .knobs{display:flex;gap:6px;justify-content:center}.oven .knobs i{width:10px;height:10px;border-radius:50%;background:#B9B2C4}
+.oven .win{flex:1;border-radius:8px;background:linear-gradient(160deg,#5C4E3B,#2B2433);box-shadow:inset 0 0 0 3px #4A4256;position:relative;overflow:hidden}
+.oven .win::after{content:"";position:absolute;inset:auto 18% 26% 18%;height:5px;border-radius:3px;background:#FF9E5A;box-shadow:0 0 14px 4px rgba(255,140,60,.55)}
+.drawer{background:var(--wood);border-radius:12px;display:grid;grid-template-rows:1fr 1fr;gap:6px;padding:6px;box-shadow:inset 0 -5px 0 var(--wood-d)}
+.drawer i{background:#F4C796;border-radius:8px;position:relative}
+.drawer i::after{content:"";position:absolute;left:30%;right:30%;top:45%;height:5px;border-radius:3px;background:#8A5A30}
+
+.fridge{grid-column:2;grid-row:1 / span 2;background:linear-gradient(165deg,#DDF6EF,#A8DECF);border-radius:24px 24px 10px 10px;min-height:250px;box-shadow:inset 0 -7px 0 rgba(0,0,0,.06),inset -10px 0 0 rgba(255,255,255,.25),0 10px 18px -12px rgba(30,80,70,.7)}
+.fridge-handle{position:absolute;left:14px;top:26px;width:9px;height:84px;border-radius:6px;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.1)}
+.magnets{position:absolute;inset:20px 14px 52px 36px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;justify-content:center;padding-top:6px}
+.magnets .mini{width:40px;height:40px}
+.freezer{grid-column:2;grid-row:3;background:linear-gradient(180deg,#EAF5FF,#BEDCF6);border-radius:10px 10px 18px 18px;min-height:128px;margin-top:12px;box-shadow:inset 0 -7px 0 rgba(0,0,0,.06),0 10px 18px -12px rgba(30,60,110,.7);overflow:hidden}
+.freezer::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.9) 1.4px,transparent 1.6px);background-size:14px 14px;opacity:.55}
+.drawer-handle{position:absolute;left:25%;right:25%;top:10px;height:8px;border-radius:6px;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.1)}
+.frost-minis{position:absolute;inset:26px 10px 46px;display:flex;flex-wrap:wrap;gap:5px;justify-content:center;align-content:center}
+
+.demo-banner{max-width:900px;margin:14px auto 0;padding:0 14px}
+.demo-banner div{display:flex;gap:12px;align-items:center;background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 3px 0 var(--line);font-size:13.5px;color:var(--muted);font-weight:600}
+.demo-banner b{color:var(--ink)}
+.demo-banner button{margin-left:auto;flex:none}
+
+/* ---------- Bottom action bar ---------- */
+.actionbar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:12px 14px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
+.actionbar .inner{max-width:900px;margin:0 auto;display:flex;gap:10px}
+.btn{border:0;border-radius:16px;padding:13px 16px;font-weight:800;font-size:15px;cursor:pointer;background:#F3ECE4;color:var(--ink);box-shadow:0 4px 0 #E1D6CA;transition:transform .1s,box-shadow .1s;display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.15}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #E1D6CA}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.primary{background:var(--accent);color:#fff;box-shadow:0 5px 0 var(--accent-d)}
+.btn.primary:active{box-shadow:0 2px 0 var(--accent-d)}
+.btn.sun{background:var(--sun);color:#3B2A00;box-shadow:0 5px 0 var(--sun-d)}
+.btn.sun:active{box-shadow:0 2px 0 var(--sun-d)}
+.btn.danger{background:var(--danger);color:#fff;box-shadow:0 5px 0 var(--danger-d)}
+.btn.danger:active{box-shadow:0 2px 0 var(--danger-d)}
+.btn.ghost{background:transparent;box-shadow:none;color:var(--muted)}
+.btn.small{padding:8px 12px;font-size:13.5px;border-radius:12px;box-shadow:0 3px 0 #E1D6CA}
+.btn.big{padding:16px 18px;font-size:16.5px;width:100%}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.actionbar .btn{flex:1;padding:16px 12px;font-size:16px}
+.actionbar .btn.primary{flex:1.35}
+
+/* ---------- Zone view ---------- */
+.zone-layer{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;transform-origin:var(--ox,50%) var(--oy,50%);animation:zoneIn .45s cubic-bezier(.2,.9,.25,1.05) both;padding-bottom:env(safe-area-inset-bottom)}
+.zone-layer.closing{animation:zoneOut .28s ease-in both}
+@keyframes zoneIn{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes zoneOut{to{opacity:0;transform:scale(.4)}}
+.z-frigo{background:#E3F5F0}.z-placards{background:#F8E6D2}.z-congel{background:#E4F0FC}
+.zone-head{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 14px 10px;max-width:940px;width:100%;margin:0 auto}
+.zone-head h2{margin:0;font-size:22px;letter-spacing:-.02em}
+.zone-head p{margin:2px 0 0;color:var(--muted);font-weight:600;font-size:13px}
+.zone-head .btn{margin-left:auto}
+.cabinet{position:relative;flex:1;min-height:0;width:min(940px,calc(100% - 20px));margin:0 auto 12px;perspective:1800px}
+.interior{position:absolute;inset:0;border-radius:24px;overflow:auto;padding:16px 14px 20px;overscroll-behavior:contain}
+.z-frigo .interior{background:linear-gradient(180deg,#FFFFFF,#EAF7F4);box-shadow:inset 0 0 0 10px #BFE7DC,inset 0 22px 30px -18px rgba(255,255,220,.9)}
+.z-placards .interior{background:#F6DDBF;box-shadow:inset 0 0 0 10px var(--wood),inset 0 0 0 13px var(--wood-d)}
+.z-congel .interior{background:linear-gradient(180deg,#F7FBFF,#DCEBFA);box-shadow:inset 0 0 0 10px #C3DDF5}
+.shelves{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));grid-auto-rows:162px;padding:4px 12px 0;
+  background:repeating-linear-gradient(180deg,transparent 0 146px,var(--plank) 146px 160px,var(--plank-shadow) 160px 162px)}
+.z-frigo .shelves{--plank:rgba(170,220,210,.75);--plank-shadow:rgba(120,180,170,.5)}
+.z-placards .shelves{--plank:#D69A5E;--plank-shadow:#B47A42}
+.z-congel .shelves{--plank:rgba(170,205,240,.9);--plank-shadow:rgba(120,165,215,.6)}
+.door{position:absolute;inset:0;border-radius:24px;pointer-events:none;backface-visibility:visible;z-index:3}
+.z-frigo .door{background:linear-gradient(165deg,#DDF6EF,#A8DECF);transform-origin:left center;animation:doorL .8s .12s cubic-bezier(.5,0,.3,1) forwards}
+.z-frigo .door::after{content:"";position:absolute;right:22px;top:30%;width:12px;height:110px;border-radius:8px;background:#fff}
+.z-placards .door{width:50%;background:#F4C796;box-shadow:inset 0 0 0 10px var(--wood)}
+.z-placards .door.l{left:0;right:auto;border-radius:24px 6px 6px 24px;transform-origin:left center;animation:doorL .8s .12s cubic-bezier(.5,0,.3,1) forwards}
+.z-placards .door.r{left:50%;border-radius:6px 24px 24px 6px;transform-origin:right center;animation:doorR .8s .12s cubic-bezier(.5,0,.3,1) forwards}
+.z-congel .door{background:linear-gradient(180deg,#EAF5FF,#BEDCF6);animation:drawer .75s .12s cubic-bezier(.5,0,.3,1) forwards}
+.z-congel .door::after{content:"";position:absolute;left:30%;right:30%;top:22px;height:12px;border-radius:8px;background:#fff}
+@keyframes doorL{60%{opacity:1}to{transform:rotateY(-105deg);opacity:0}}
+@keyframes doorR{60%{opacity:1}to{transform:rotateY(105deg);opacity:0}}
+@keyframes drawer{60%{opacity:1}to{transform:translateY(80%);opacity:0}}
+
+.sticker{position:relative;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;padding:6px 4px 20px;transform:rotate(var(--r,0deg));transition:transform .25s cubic-bezier(.3,1.6,.5,1);animation:pop .5s cubic-bezier(.3,1.6,.5,1) backwards;animation-delay:var(--d,0s);outline-offset:2px;min-width:0}
+.sticker:hover{transform:rotate(0) translateY(-6px) scale(1.06)}
+.sticker:focus-visible{outline:3px solid var(--accent);border-radius:14px}
+.sticker svg{width:70px;height:70px;filter:var(--stk-filter);flex:none}
+.sticker .nm{font-weight:800;font-size:13px;line-height:1.15;text-align:center;max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:0 2px}
+.sticker.peel{animation:peel .45s ease-in forwards}
+@keyframes pop{from{opacity:0;transform:scale(.4) rotate(-14deg)}}
+@keyframes peel{to{opacity:0;transform:translate(30px,-40px) rotate(28deg) scale(.6)}}
+.badge{display:inline-flex;align-items:center;gap:5px;background:#fff;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:800;box-shadow:0 2px 0 rgba(0,0,0,.08);white-space:nowrap}
+.badge.low{background:#FFE6DC;color:#B33A1A}
+.gauge{width:26px;height:7px;border-radius:4px;background:#EEE6DD;overflow:hidden;display:inline-block}
+.gauge i{display:block;height:100%;background:var(--ok);border-radius:4px}
+.badge.low .gauge i{background:var(--accent)}
+.add-tile{border:2.5px dashed rgba(0,0,0,.18);background:rgba(255,255,255,.45);border-radius:18px;margin:14px 8px 26px;cursor:pointer;font-weight:800;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:13px}
+.add-tile:hover{background:rgba(255,255,255,.8);color:var(--ink)}
+.add-tile svg{width:26px;height:26px}
+.shelf-empty{text-align:center;padding:40px 20px 10px;color:var(--muted);font-weight:700}
+.shelf-empty .big{font-size:40px}
+
+/* ---------- Sheets ---------- */
+.sheet-layer{position:fixed;inset:0}
+.backdrop{position:absolute;inset:0;background:rgba(35,22,40,.42);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:fade .25s both}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:92dvh;overflow:auto;overscroll-behavior:contain;background:#fff;border-radius:28px 28px 0 0;padding:26px 18px calc(22px + env(safe-area-inset-bottom));animation:up .38s cubic-bezier(.2,.9,.25,1.08) both;box-shadow:0 -10px 40px -10px rgba(0,0,0,.3)}
+.sheet::before{content:"";position:absolute;top:9px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:#E6DDD3}
+.sheet-layer.leaving .backdrop{animation:fade .2s reverse both}
+.sheet-layer.leaving .sheet{animation:down .22s ease-in both}
+@keyframes fade{from{opacity:0}}
+@keyframes up{from{transform:translateY(100%)}}
+@keyframes down{to{transform:translateY(100%)}}
+@media (min-width:720px){
+  .sheet{left:50%;top:50%;bottom:auto;right:auto;width:min(580px,92vw);max-height:88dvh;border-radius:28px;transform:translate(-50%,-50%);animation:popin .32s cubic-bezier(.2,.9,.25,1.1) both;padding:26px 24px 24px}
+  .sheet::before{display:none}
+  .sheet.wide{width:min(760px,94vw)}
+  .sheet-layer.leaving .sheet{animation:popout .2s ease-in both}
+  @keyframes popin{from{opacity:0;transform:translate(-50%,-46%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%)}}
+  @keyframes popout{to{opacity:0;transform:translate(-50%,-48%) scale(.96)}}
+}
+.sheet-close{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:12px;box-shadow:none;background:#F5EFE8;z-index:2}
+.sheet h2{margin:0 44px 4px 0;font-size:22px;letter-spacing:-.02em}
+.sheet .sub{margin:0 0 16px;color:var(--muted);font-weight:600;font-size:14px}
+.field-label{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 8px}
+.input{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px;background:#FFFCF8;outline:none;transition:border-color .15s}
+.input:focus{border-color:var(--accent)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;background:#F5EFE8;padding:5px;border-radius:16px}
+.seg button{border:0;background:transparent;border-radius:12px;padding:10px 6px;font-weight:800;font-size:14px;cursor:pointer;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.seg .zdot{width:10px;height:10px;border-radius:50%}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid transparent;background:#F5EFE8;border-radius:999px;padding:8px 13px;font-weight:800;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:#FFE9E2;border-color:var(--accent);color:#B83C1E}
+.chip svg{width:20px;height:20px;filter:var(--stk-filter-sm)}
+
+.item-hero{display:flex;align-items:center;gap:16px}
+.hero-stk{width:96px;height:96px;flex:none;transform:rotate(-4deg)}
+.hero-stk svg{width:100%;height:100%;filter:var(--stk-filter)}
+.name-input{font-size:22px;font-weight:800;border:0;border-bottom:2px dashed var(--line);border-radius:0;padding:4px 0;width:100%;background:transparent;outline:none}
+.name-input:focus{border-bottom-color:var(--accent)}
+.meta{color:var(--muted);font-weight:600;font-size:13px;margin-top:6px}
+.stepper{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.stepper .rnd{width:56px;height:56px;border-radius:18px;font-size:28px;padding:0}
+.stepper .qty{font-size:36px;font-weight:900;min-width:56px;text-align:center;font-variant-numeric:tabular-nums}
+.stepper .input{flex:1;min-width:120px}
+.fracs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fracs button{border:2px solid transparent;background:#F5EFE8;border-radius:16px;padding:10px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:13.5px}
+.fracs button.on{background:#FFE9E2;border-color:var(--accent)}
+.vjar{width:24px;height:34px;border-radius:6px 6px 8px 8px;border:2.5px solid #C9BBAB;position:relative;overflow:hidden;background:#fff}
+.vjar i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#FFD36B,#FFB23F)}
+.fracs button.on .vjar{border-color:var(--accent)}
+.icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin-top:10px}
+.icon-grid button{border:2px solid transparent;background:#FAF6F1;border-radius:14px;padding:6px;cursor:pointer}
+.icon-grid button.on{border-color:var(--accent);background:#FFE9E2}
+.icon-grid svg{width:36px;height:36px;filter:var(--stk-filter-sm);display:block;margin:auto}
+details.more-opts summary{cursor:pointer;font-weight:800;color:var(--muted);font-size:14px;margin-top:18px;list-style:none}
+details.more-opts summary::-webkit-details-marker{display:none}
+details.more-opts summary::before{content:"▸ ";}
+details.more-opts[open] summary::before{content:"▾ ";}
+.done-zone{margin-top:22px;padding-top:18px;border-top:2px dashed var(--line);display:flex;flex-direction:column;gap:12px}
+.check{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14.5px;cursor:pointer;user-select:none}
+.check input{width:22px;height:22px;accent-color:var(--accent);flex:none}
+.hint{font-size:13px;color:#B33A1A;font-weight:700;margin-top:8px}
+
+.add-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.add-opt{border:0;border-radius:20px;padding:16px 14px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:15.5px;box-shadow:0 4px 0 rgba(0,0,0,.08);transition:transform .12s}
+.add-opt:active{transform:translateY(3px)}
+.add-opt small{font-weight:600;font-size:12.5px;opacity:.8}
+.add-opt .em{font-size:28px;line-height:1}
+.add-opt.cam{background:var(--accent);color:#fff;box-shadow:0 5px 0 var(--accent-d)}
+.add-opt.gal{background:#FFF1DC}
+.divider{display:flex;align-items:center;gap:12px;margin:22px 0 4px;color:var(--muted);font-weight:800;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}
+.divider::before,.divider::after{content:"";flex:1;height:2px;background:var(--line)}
+.preview-row{display:flex;align-items:center;gap:14px;margin-top:16px;padding:12px;background:#FAF6F1;border-radius:18px}
+.preview-row .mini{width:52px;height:52px}
+.preview-row .t{font-weight:800}
+.preview-row .s{color:var(--muted);font-weight:600;font-size:13px}
+
+/* scan */
+.scan-box{position:relative;border-radius:20px;overflow:hidden;background:#1F1A24;aspect-ratio:4/3;display:grid;place-items:center}
+.scan-box img{width:100%;height:100%;object-fit:cover;display:block}
+.scan-box .laser{position:absolute;left:0;right:0;height:3px;background:#7CFFB2;box-shadow:0 0 18px 6px rgba(124,255,178,.55);animation:laser 1.6s ease-in-out infinite alternate}
+.scan-box .veil{position:absolute;inset:0;background:linear-gradient(transparent 60%,rgba(0,0,0,.55))}
+.scan-box .msg{position:absolute;left:14px;bottom:12px;color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;gap:8px}
+@keyframes laser{from{top:4%}to{top:94%}}
+.spinner{width:18px;height:18px;border-radius:50%;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .8s linear infinite;display:inline-block}
+.spinner.dark{border-color:rgba(0,0,0,.12);border-top-color:var(--accent)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.notice{border-radius:14px;padding:10px 12px;font-size:13.5px;font-weight:700;margin:12px 0}
+.notice.demo{background:#FFF1DC;color:#8A5200}
+.notice.err{background:#FFE6E3;color:#A4282E}
+.notice.ok{background:#DDF5E8;color:#1D7A4D}
+.det-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.det{display:grid;grid-template-columns:auto 48px 1fr;gap:10px;align-items:center;background:#FAF6F1;border-radius:18px;padding:10px 12px;animation:pop .45s cubic-bezier(.3,1.6,.5,1) backwards}
+.det.off{opacity:.45}
+.det .mini{width:46px;height:46px}
+.det .ctrl{display:flex;flex-direction:column;gap:6px;min-width:0}
+.det .row{display:flex;gap:6px;flex-wrap:wrap}
+.det input[type=text],.det select,.det input[type=number]{border:2px solid var(--line);border-radius:10px;padding:6px 8px;font-size:14px;background:#fff;min-width:0}
+.det input.dn{font-weight:800;width:100%}
+.det input[type=number]{width:64px}
+.det input.du{width:90px}
+.det .check input{width:20px;height:20px}
+
+/* recipes */
+.recipe{border-radius:22px;background:#FFFAF3;border:2px solid #F3E6D6;padding:16px;margin-top:14px;animation:pop .5s cubic-bezier(.3,1.4,.5,1) backwards}
+.recipe h3{margin:0;font-size:18.5px;letter-spacing:-.01em}
+.r-head{display:flex;align-items:flex-start;gap:10px;justify-content:space-between}
+.time{flex:none;background:#fff;border-radius:999px;padding:4px 10px;font-weight:800;font-size:13px;box-shadow:0 2px 0 var(--line)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:#EFE7DE}
+.tag.rapide{background:#E1F0FF;color:#1E5AA0}.tag.anti-gaspi{background:#DDF5E8;color:#1D7A4D}.tag.gourmand{background:#FFE3EC;color:#A82858}
+.recipe p{margin:10px 0 0;color:#5A5060;font-weight:600;font-size:14px}
+.r-stickers{display:flex;flex-wrap:wrap;gap:10px 8px;margin-top:14px}
+.r-ing{display:flex;flex-direction:column;align-items:center;gap:3px;width:78px;text-align:center}
+.r-ing .mini{width:44px;height:44px}
+.r-ing b{font-size:12px;line-height:1.1}
+.r-ing span{font-size:11px;color:var(--muted);font-weight:700}
+.r-ing.missing .mini{opacity:.35;filter:grayscale(1)}
+.r-ing.missing span{color:#B33A1A}
+.steps{margin:14px 0 0;padding-left:22px;font-size:14.5px;line-height:1.45}
+.steps li{margin:4px 0}
+.steps li::marker{font-weight:900;color:var(--accent)}
+.r-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.skeleton{height:180px;border-radius:22px;margin-top:14px;background:linear-gradient(90deg,#F6EFE7 25%,#FBF7F2 50%,#F6EFE7 75%);background-size:200% 100%;animation:shimmer 1.2s infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.cook-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:2px dashed var(--line)}
+.cook-row .mini{width:40px;height:40px}
+.cook-row .t{font-weight:800}
+.cook-row .s{font-size:13px;color:var(--muted);font-weight:700}
+.cook-row .s b{color:var(--ink)}
+.cook-row .s b.gone{color:#B33A1A}
+.cook-row .check{margin-left:auto}
+
+/* shopping */
+.shop-add{display:flex;gap:8px;margin-top:6px}
+.shop-list{list-style:none;padding:0;margin:14px 0 0}
+.shop-list li{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:2px dashed var(--line);animation:pop .35s backwards}
+.shop-list li .mini{width:32px;height:32px}
+.shop-list li .nm{flex:1;font-weight:700}
+.shop-list li.done .nm{text-decoration:line-through;color:var(--muted)}
+.shop-list .x{border:0;background:none;cursor:pointer;color:var(--muted);padding:6px;border-radius:8px}
+.shop-list .x:hover{background:#F5EFE8}
+.shop-list .x svg{width:18px;height:18px}
+.empty{color:var(--muted);text-align:center;padding:26px 0;font-weight:700}
+
+/* settings */
+.key-row{display:flex;gap:8px}
+.key-row .input{flex:1;font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.small-print{font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.45;margin-top:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+/* toasts */
+#toasts{position:fixed;left:0;right:0;bottom:calc(96px + env(safe-area-inset-bottom));z-index:1000;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;padding:0 14px}
+.toast{pointer-events:auto;background:var(--ink);color:#fff;border-radius:16px;padding:11px 12px 11px 16px;font-weight:700;font-size:14.5px;display:flex;align-items:center;gap:12px;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);animation:toastIn .35s cubic-bezier(.3,1.5,.5,1) both;max-width:520px}
+.toast.out{animation:toastOut .25s ease-in both}
+.toast button{border:0;background:rgba(255,255,255,.16);color:#FFD5C9;font-weight:800;border-radius:10px;padding:6px 10px;cursor:pointer}
+@keyframes toastIn{from{opacity:0;transform:translateY(16px) scale(.95)}}
+@keyframes toastOut{to{opacity:0;transform:translateY(10px)}}
+
+/* photo stickers (vignettes compressées) */
+img.photo-stk{display:block;object-fit:cover;border-radius:24%;border:3px solid #fff;box-shadow:0 4px 8px -2px rgba(60,30,20,.35);background:#fff}
+.sticker img.photo-stk{width:70px;height:70px;border-width:4px}
+.mini img.photo-stk{width:100%;height:100%;border-width:2px;box-shadow:0 2px 3px rgba(60,30,20,.3)}
+.hero-stk img.photo-stk{width:100%;height:100%;border-width:5px}
+.photo-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+/* ingrédient principal */
+.main-pick{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.mp{flex:none;width:86px;border:2px solid transparent;background:#FAF6F1;border-radius:16px;padding:9px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:5px;font-weight:800;font-size:12px;cursor:pointer;position:relative;scroll-snap-align:start;line-height:1.1;text-align:center}
+.mp .mini{width:38px;height:38px}
+.mp .dice{font-size:26px;line-height:38px;height:38px}
+.mp>span:not(.mini){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mp.on{border-color:var(--accent);background:#FFE9E2}
+.mp i{position:absolute;top:4px;right:4px;font-style:normal;font-size:9.5px;background:var(--sun);border-radius:999px;padding:1px 5px;font-weight:900}
+.main-note{margin:2px 0 0;font-weight:700;font-size:13.5px;color:#8A3A1E}
+.r-ing.main .mini{outline:3px solid var(--sun);outline-offset:3px;border-radius:50%}
+.r-ing.main b::before{content:"★ ";color:var(--sun-d)}
+
+/* stockage */
+.store-banner div{background:#FFE6E3!important;color:#8E2A2E!important}
+.pill.warn{background:#FFE3E0;color:#A4282E}
+.store-info{font-size:13px;font-weight:700;background:#FAF6F1;border-radius:14px;padding:10px 12px;line-height:1.45}
+
+@media (max-width:560px){
+  .kitchen{padding:12px 12px 22px;gap:10px;grid-template-rows:minmax(150px,auto) 70px minmax(112px,auto);border-radius:24px}
+  .mini{width:28px;height:28px}
+  .magnets{inset:18px 8px 48px 28px;gap:5px}
+  .magnets .mini{width:32px;height:32px}
+  .fridge-handle{left:10px;width:7px}
+  .zone-label{font-size:13px;padding:5px 6px 5px 10px}
+  .zone-label b{min-width:22px;height:22px;font-size:12px}
+  .counter svg{height:62px}
+  .glass{min-height:80px}
+  .placards{padding-bottom:44px}
+  .actionbar .btn{font-size:14.5px;padding:15px 8px}
+  .shelves{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));padding:4px 4px 0}
+  .sticker svg{width:62px;height:62px}
+  .add-options{grid-template-columns:1fr}
+  .brand h1{font-size:21px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="24" width="44" height="30" rx="9" fill="#FF6B4A"/><rect x="5" y="19" width="54" height="9" rx="4.5" fill="#E2553A"/><rect x="27" y="11" width="10" height="9" rx="3.5" fill="#E2553A"/><path d="M22 36q3-4 6 0t6 0 6 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+  <div class="brand"><h1>Ma Cuisine</h1><p id="subtitle"></p></div>
+  <div class="top-actions">
+    <button class="icon-btn" id="btnShop" aria-label="Liste de courses"></button>
+    <button class="icon-btn" id="btnSettings" aria-label="Réglages"></button>
+  </div>
+</header>
+
+<div class="scene-wrap"><section class="kitchen" id="kitchen" aria-label="Ma cuisine"></section></div>
+<div class="demo-banner" id="demoBanner"></div>
+
+<nav class="actionbar"><div class="inner">
+  <button class="btn primary" id="btnAdd"></button>
+  <button class="btn sun" id="btnCook"></button>
+</div></nav>
+
+<div id="toasts" aria-live="polite"></div>
+<input type="file" id="fileCamera" accept="image/*" capture="environment" class="sr" tabindex="-1">
+<input type="file" id="fileGallery" accept="image/*" class="sr" tabindex="-1">
+<input type="file" id="fileImport" accept="application/json,.json" class="sr" tabindex="-1">
+<input type="file" id="filePhoto" accept="image/*" class="sr" tabindex="-1">
+
+<script>
+"use strict";
+/* =====================================================================
+   CONSTANTES
+   ===================================================================== */
+const LS_KEY = 'ma-cuisine-v1';
+const DEFAULT_MODEL = 'claude-opus-5-5';
+// Modèles qui acceptent le repli serveur automatique en cas de refus
+const FALLBACK_MODELS = ['claude-opus-5-5','claude-opus-5','claude-fable-5-2','claude-fable-5-1','claude-sonnet-5-5'];
+
+const ZONES = {
+  frigo:    { name:'Frigo',        color:'#8FD3C2', empty:'Ton frigo est vide… même pas un yaourt 🥲' },
+  placards: { name:'Placards',     color:'#E9B27C', empty:'Les placards sont vides. Une petite course ?' },
+  congel:   { name:'Congélateur',  color:'#93C3EE', empty:'Rien au congélo pour l’instant ❄️' },
+};
+const FRACS = [
+  { v:1,    label:'Plein' },
+  { v:0.75, label:'3/4' },
+  { v:0.5,  label:'1/2' },
+  { v:0.33, label:'1/3' },
+  { v:0.25, label:'1/4' },
+  { v:0.1,  label:'Presque vide' },
+];
+
+/* ---------- Petites icônes d’interface ---------- */
+const UI = {
+  gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+  cart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17.5" cy="20.5" r="1.3"/></svg>',
+  close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  camera:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.8"/></svg>',
+  pan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10" cy="13" r="7"/><path d="M17 13h5"/><path d="M8 11q2-2 4 0"/></svg>',
+  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
+};
+
+/* =====================================================================
+   BIBLIOTHÈQUE DE STICKERS SVG (viewBox 0 0 64 64)
+   ===================================================================== */
+const ICONS = {
+  egg:{label:'Œuf',svg:'<ellipse cx="25" cy="38" rx="13" ry="17" fill="#F6DDB5"/><ellipse cx="41" cy="34" rx="13" ry="17" fill="#FBE9CC"/><ellipse cx="36" cy="26" rx="3.5" ry="6" fill="#fff" opacity=".8"/><ellipse cx="20" cy="31" rx="3" ry="5" fill="#fff" opacity=".6"/>'},
+  chicken:{label:'Volaille',svg:'<path d="M10 38c-2-11 8-22 22-22 11 0 21 6 21 15 0 11-14 19-26 19-8 0-15-5-17-12z" fill="#F6B9A6"/><path d="M21 30c7-5 17-5 23 0M19 39c8-4 19-4 27 0" stroke="#E58E78" stroke-width="2.5" fill="none" stroke-linecap="round"/>'},
+  butter:{label:'Beurre',svg:'<path d="M8 30l10-8h38v20l-10 8H8z" fill="#FFE68A"/><path d="M8 30h38v20H8z" fill="#FFD23F"/><path d="M46 30l10-8v20l-10 8z" fill="#EDB92A"/><rect x="8" y="37" width="38" height="7" fill="#2F6DB5"/><path d="M14 26h30" stroke="#fff" stroke-width="2" opacity=".6"/>'},
+  milk:{label:'Lait',svg:'<path d="M19 22l5-10h16l5 10v35H19z" fill="#F4F9FF"/><path d="M24 12h16l5 10H19z" fill="#BFD9F2"/><rect x="19" y="30" width="26" height="17" fill="#3D8BDB"/><circle cx="32" cy="38.5" r="4.5" fill="#fff"/><path d="M19 22h26v35H19z" fill="none" stroke="#9BBFE0" stroke-width="2"/><rect x="28" y="7" width="8" height="6" rx="1.5" fill="#3D8BDB"/>'},
+  gnocchi:{label:'Gnocchis',svg:'<ellipse cx="32" cy="42" rx="27" ry="13" fill="#E4ECF2"/><g fill="#F3D9A4" stroke="#D3AB65" stroke-width="1.5"><ellipse cx="20" cy="38" rx="8" ry="5.5"/><ellipse cx="36" cy="35" rx="8" ry="5.5"/><ellipse cx="44" cy="44" rx="8" ry="5.5"/><ellipse cx="27" cy="46" rx="8" ry="5.5"/></g><g stroke="#D3AB65" stroke-width="1.3"><path d="M17 36v4M20 35v6M23 36v4M33 33v4M36 32v6M39 33v4M41 42v4M44 41v6M47 42v4M24 44v4M27 43v6M30 44v4"/></g>'},
+  pasta:{label:'Pâtes',svg:'<rect x="14" y="9" width="36" height="48" rx="4" fill="#2F5DA8"/><rect x="19" y="18" width="26" height="24" rx="4" fill="#FFF6DA"/><path d="M24 37l4-14M30 39l4-14M36 37l4-14" stroke="#E8B84A" stroke-width="4" stroke-linecap="round"/><rect x="14" y="48" width="36" height="9" rx="2" fill="#F2C12E"/>'},
+  oil:{label:'Huile',svg:'<path d="M27 8h10v8l5 8v31a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4V24l5-8z" fill="#C9D86A"/><rect x="26" y="4" width="12" height="6" rx="2" fill="#4F6B26"/><rect x="22" y="31" width="20" height="15" fill="#F7F3E3"/><ellipse cx="32" cy="38.5" rx="4" ry="5" fill="#7FA03A"/><path d="M25 26v26" stroke="#fff" stroke-width="2.5" opacity=".4" stroke-linecap="round"/>'},
+  jar:{label:'Sauce / bocal',svg:'<rect x="18" y="9" width="28" height="9" rx="2.5" fill="#B8322A"/><path d="M15 23q0-5 5-5h24q5 0 5 5v29q0 6-6 6H21q-6 0-6-6z" fill="#E74C3C"/><rect x="15" y="29" width="34" height="15" fill="#FFF3E0"/><circle cx="32" cy="36.5" r="5" fill="#E74C3C"/><path d="M31 31.5q1-3 4-3" stroke="#3E8E41" stroke-width="2" fill="none"/><path d="M20 48v4" stroke="#fff" stroke-width="2.5" opacity=".4" stroke-linecap="round"/>'},
+  rice:{label:'Riz / céréales',svg:'<path d="M15 16q17-8 34 0l-3 41H18z" fill="#F7F3EA"/><path d="M15 16q17 7 34 0" fill="none" stroke="#D9CFB8" stroke-width="2.5"/><path d="M15 16l3 41h28l3-41" fill="none" stroke="#D9CFB8" stroke-width="2"/><rect x="20" y="30" width="24" height="15" rx="3.5" fill="#E85D4A"/><g fill="#fff"><ellipse cx="27" cy="37" rx="2.3" ry="1.2" transform="rotate(-20 27 37)"/><ellipse cx="33" cy="35" rx="2.3" ry="1.2"/><ellipse cx="37" cy="39.5" rx="2.3" ry="1.2" transform="rotate(25 37 39.5)"/></g>'},
+  cheese:{label:'Fromage',svg:'<path d="M8 40l30-20 18 12v10z" fill="#FFE07A"/><path d="M8 40h48v12H8z" fill="#FFD23F"/><circle cx="20" cy="46" r="3" fill="#F2B92A"/><circle cx="34" cy="44" r="2.4" fill="#F2B92A"/><circle cx="46" cy="48" r="2.8" fill="#F2B92A"/><circle cx="38" cy="32" r="2.4" fill="#F5C93A"/>'},
+  yogurt:{label:'Yaourt / crème',svg:'<path d="M17 23h30l-4 32H21z" fill="#fff" stroke="#C8D3E0" stroke-width="2"/><rect x="15" y="16" width="34" height="8" rx="2.5" fill="#E85D8A"/><path d="M20 33h24l-1.5 12H21.5z" fill="#F7B6CF"/><circle cx="32" cy="39" r="3" fill="#E85D8A"/>'},
+  apple:{label:'Fruit',svg:'<path d="M32 21c-6-4-21-3-21 14s11 24 21 22c10 2 21-6 21-22s-15-18-21-14z" fill="#E53935"/><path d="M32 21q0-8 5-12" stroke="#6D4C41" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M35 15q8-7 15-1-8 5-15 1z" fill="#43A047"/><ellipse cx="21" cy="32" rx="3" ry="6" fill="#fff" opacity=".35"/>'},
+  carrot:{label:'Légume',svg:'<path d="M14 54L40 22l7 7-29 27q-5 2-4-2z" fill="#FB8C00"/><path d="M24 40l4 3M30 33l4 3M20 47l3 2" stroke="#E07000" stroke-width="2" stroke-linecap="round"/><path d="M42 22l2-13M44 25l13-3M43 23l10-10" stroke="#43A047" stroke-width="4.5" stroke-linecap="round"/>'},
+  leaf:{label:'Salade / herbes',svg:'<path d="M32 57C13 51 9 30 17 13c8 8 15 6 15 6s7 2 15-6c8 17 4 38-15 44z" fill="#7CB342"/><path d="M32 57V23M32 38l-8-7M32 46l9-8" stroke="#558B2F" stroke-width="3" stroke-linecap="round"/>'},
+  tomato:{label:'Tomate',svg:'<circle cx="32" cy="37" r="19" fill="#E53935"/><path d="M22 21l10 4 10-4-4 7 7 2-13 1-13-1 7-2z" fill="#43A047"/><ellipse cx="23" cy="34" rx="3" ry="6" fill="#fff" opacity=".3"/>'},
+  potato:{label:'Pomme de terre',svg:'<path d="M10 36c0-12 12-18 23-17s20 8 20 16-9 17-22 17-21-4-21-16z" fill="#C8A165"/><g fill="#9C7A45"><circle cx="22" cy="31" r="1.8"/><circle cx="36" cy="41" r="1.8"/><circle cx="43" cy="29" r="1.8"/><circle cx="27" cy="44" r="1.5"/></g>'},
+  onion:{label:'Oignon / ail',svg:'<path d="M32 11q-2 9-11 15-9 8-7 19 4 14 18 14t18-14q2-11-7-19-9-6-11-15z" fill="#B565A7"/><path d="M32 23q-7 15 0 35M32 23q7 15 0 35" stroke="#8E4585" stroke-width="2" fill="none"/><path d="M29 11l3-6 3 6" stroke="#7CB342" stroke-width="3" fill="none" stroke-linecap="round"/>'},
+  lemon:{label:'Agrume',svg:'<ellipse cx="32" cy="34" rx="20" ry="15" fill="#FDD835"/><path d="M11 34h-3M53 34h3" stroke="#F9A825" stroke-width="6" stroke-linecap="round"/><ellipse cx="25" cy="29" rx="5" ry="3" fill="#fff" opacity=".4"/>'},
+  bread:{label:'Pain',svg:'<path d="M7 40q0-18 25-18t25 18v8a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4z" fill="#D9A15B"/><path d="M19 30l4 7M30 28l4 7M41 30l4 7" stroke="#B9783A" stroke-width="3.2" stroke-linecap="round"/>'},
+  fish:{label:'Poisson',svg:'<path d="M6 32q17-19 37-6l13-9v30l-13-9Q23 51 6 32z" fill="#FF9E7A"/><circle cx="16" cy="30" r="2.6" fill="#263238"/><path d="M26 25q5 7 0 14M33 25q5 7 0 14" stroke="#F07A55" stroke-width="2" fill="none"/>'},
+  meat:{label:'Viande',svg:'<path d="M9 34c0-12 14-20 29-18s19 12 17 22-15 15-27 13S9 46 9 34z" fill="#D9534F"/><path d="M17 37c4-8 17-12 27-6" stroke="#F5C6C0" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="41" cy="39" r="4.5" fill="#F8E4DC"/>'},
+  ham:{label:'Charcuterie',svg:'<circle cx="32" cy="34" r="21" fill="#F4A6B4"/><circle cx="32" cy="34" r="18" fill="none" stroke="#FAD4DC" stroke-width="3"/><ellipse cx="38" cy="29" rx="6" ry="4" fill="#FAD4DC"/><ellipse cx="25" cy="40" rx="4" ry="2.5" fill="#FAD4DC"/>'},
+  frozen:{label:'Surgelé',svg:'<rect x="9" y="13" width="46" height="40" rx="5" fill="#BEE3F8"/><path d="M9 18a5 5 0 0 1 5-5h36a5 5 0 0 1 5 5v6H9z" fill="#3E95D6"/><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M32 29v20M23.5 34l17 10M40.5 34l-17 10"/></g>'},
+  icecream:{label:'Glace',svg:'<path d="M21 32l11 27 11-27z" fill="#E0A458"/><path d="M24 36l14 8M27 44l8 5M38 36l-12 9" stroke="#C98A3E" stroke-width="1.6"/><circle cx="25" cy="27" r="9" fill="#F8BBD0"/><circle cx="39" cy="27" r="9" fill="#FFF3C4"/><circle cx="32" cy="18" r="9" fill="#A1887F"/>'},
+  pizza:{label:'Pizza',svg:'<path d="M32 58L9 14q23-11 46 0z" fill="#FFCA60"/><path d="M9 14q23-11 46 0l-3.5 7q-19.5-9-39 0z" fill="#D89B3A"/><circle cx="30" cy="27" r="4" fill="#E53935"/><circle cx="39" cy="34" r="3.5" fill="#E53935"/><circle cx="30" cy="43" r="3" fill="#E53935"/>'},
+  choco:{label:'Chocolat',svg:'<rect x="15" y="10" width="34" height="44" rx="3" fill="#6D4C41"/><g fill="#8D6E63"><rect x="19" y="14" width="12" height="9" rx="2"/><rect x="33" y="14" width="12" height="9" rx="2"/><rect x="19" y="25" width="12" height="9" rx="2"/><rect x="33" y="25" width="12" height="9" rx="2"/></g><path d="M15 37h34v14a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3z" fill="#C62828"/>'},
+  coffee:{label:'Café / thé',svg:'<path d="M18 12h28l3 44H15z" fill="#5D4037"/><path d="M18 12l4 7h20l4-7" fill="#4E342E"/><ellipse cx="32" cy="37" rx="7" ry="9.5" fill="#D7A86E"/><path d="M32 28q-3 9 0 18" stroke="#5D4037" stroke-width="2" fill="none"/>'},
+  flour:{label:'Farine / sucre',svg:'<path d="M16 14h32l2 43H14z" fill="#FBF6EC" stroke="#D8CBB0" stroke-width="2"/><path d="M16 14l4-5h24l4 5" fill="#EFE5D2"/><path d="M24 31q8-9 16 0-8 9-16 0z" fill="#E4C27A"/><path d="M32 24v14" stroke="#C9A24F" stroke-width="1.5"/><path d="M21 46h22" stroke="#D8CBB0" stroke-width="3"/>'},
+  can:{label:'Conserve',svg:'<rect x="15" y="14" width="34" height="40" rx="4" fill="#B0BEC5"/><ellipse cx="32" cy="14" rx="17" ry="4.5" fill="#CFD8DC"/><rect x="15" y="23" width="34" height="22" fill="#FF7043"/><circle cx="32" cy="34" r="6" fill="#FFE0B2"/><ellipse cx="32" cy="54" rx="17" ry="4.5" fill="#90A4AE"/>'},
+  bottle:{label:'Condiment',svg:'<path d="M26 9h12v8q9 4 9 12v25a4 4 0 0 1-4 4H21a4 4 0 0 1-4-4V29q0-8 9-12z" fill="#F9A825"/><rect x="25" y="4" width="14" height="7" rx="2" fill="#C62828"/><rect x="17" y="32" width="30" height="13" fill="#fff"/><path d="M24 38.5h16" stroke="#C62828" stroke-width="3" stroke-linecap="round"/>'},
+  drink:{label:'Boisson',svg:'<path d="M26 6h12v9l5 7v32a4 4 0 0 1-4 4H25a4 4 0 0 1-4-4V22l5-7z" fill="#81D4FA"/><rect x="25" y="3" width="14" height="6" rx="2" fill="#0277BD"/><rect x="21" y="31" width="22" height="13" fill="#0288D1"/><path d="M25 24v26" stroke="#fff" stroke-width="2.5" opacity=".5" stroke-linecap="round"/>'},
+  bag:{label:'Autre',svg:'<path d="M13 21h38l-3 36H16z" fill="#FFB74D"/><path d="M23 21v-4a9 9 0 0 1 18 0v4" stroke="#E65100" stroke-width="3.5" fill="none"/><circle cx="32" cy="38" r="6" fill="#FFE0B2"/>'},
+};
+const ICON_KEYS = Object.keys(ICONS);
+
+/* ---------- Règles de reconnaissance par nom (texte normalisé sans accents) ---------- */
+const ICON_RULES = [
+  [/pomme de terre|patate/, 'potato'],
+  [/pate a tartiner|confiture|miel|pesto|tapenade|sauce tomate|coulis|passata|pulpe de tomate|concentre/, 'jar'],
+  [/glace|sorbet|esquimau|creme glacee/, 'icecream'],
+  [/pizza/, 'pizza'],
+  [/oeuf/, 'egg'],
+  [/poulet|dinde|volaille|cuisse|escalope/, 'chicken'],
+  [/beurre/, 'butter'],
+  [/\blait\b/, 'milk'],
+  [/gnocchi/, 'gnocchi'],
+  [/pates?\b|spaghetti|penne|tagliatelle|nouille|macaroni|fusilli|coquillette|linguine|lasagne|ravioli/, 'pasta'],
+  [/huile|vinaigre\b/, 'oil'],
+  [/\briz\b|quinoa|semoule|lentille|boulgour|flocons/, 'rice'],
+  [/fromage|emmental|parmesan|mozzarella|comte|gruyere|chevre|camembert|feta|raclette/, 'cheese'],
+  [/yaourt|yogourt|skyr|creme|compote|dessert/, 'yogurt'],
+  [/jambon|lardon|bacon|chorizo|saucisson/, 'ham'],
+  [/steak|boeuf|viande|porc|hache|saucisse|agneau|veau/, 'meat'],
+  [/poisson|saumon|thon|cabillaud|crevette|colin|sardine/, 'fish'],
+  [/\bpain|baguette|brioche|biscotte|tortilla/, 'bread'],
+  [/surgele|petits pois|haricot|frites|poelee/, 'frozen'],
+  [/chocolat|cacao|nutella/, 'choco'],
+  [/cafe|\bthe\b|tisane/, 'coffee'],
+  [/farine|sucre|\bsel\b|levure|maizena/, 'flour'],
+  [/conserve|boite|\bmais\b|pois chiche/, 'can'],
+  [/sauce|ketchup|moutarde|mayo|soja|vinaigrette|condiment|epice|poivre/, 'bottle'],
+  [/\beau\b|jus|soda|biere|\bvin\b|boisson|limonade|sirop/, 'drink'],
+  [/oignon|\bail\b|echalote/, 'onion'],
+  [/citron|orange|pamplemousse|clementine/, 'lemon'],
+  [/tomate/, 'tomato'],
+  [/salade|laitue|epinard|herbe|basilic|persil|chou|brocoli|poireau|roquette/, 'leaf'],
+  [/carotte|courgette|poivron|legume|aubergine|concombre|radis|champignon/, 'carrot'],
+  [/pomme|poire|banane|fruit|fraise|raisin|peche|kiwi|abricot|avocat/, 'apple'],
+];
+const ZONE_RULES = [
+  [/surgel|congel|glace|sorbet|esquimau|frites|poelee/, 'congel'],
+  [/oeuf|\blait\b|beurre|yaourt|skyr|creme|fromage|mozzarella|jambon|lardon|chorizo|poulet|dinde|viande|steak|hache|saucisse|poisson|saumon|cabillaud|crevette|gnocchi|ravioli|pate fraiche|salade|epinard|carotte|courgette|poivron|champignon|compote|dessert|tomate fraiche|tomates$|^tomate$/, 'frigo'],
+];
+const UNIT_RULES = [
+  [/oeuf/, 'œufs'], [/filet/, 'filets'], [/escalope/, 'escalopes'], [/yaourt|skyr|pot/, 'pots'],
+  [/steak/, 'steaks'], [/saucisse/, 'saucisses'], [/tranche|jambon/, 'tranches'], [/pave/, 'pavés'],
+  [/boite|conserve/, 'boîtes'], [/canette|bouteille/, ''], [/citron|pomme|banane|orange|oignon|avocat|tomate|courgette|poivron|carotte|pizza|baguette|cuisse/, ''],
+];
+
+/* =====================================================================
+   OUTILS
+   ===================================================================== */
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const norm = s => String(s||'').toLowerCase().replace(/œ/g,'oe').replace(/æ/g,'ae').normalize('NFD').replace(/[̀-ͯ]/g,'').trim();
+const hash = s => { let h = 0; for (const c of String(s)) h = (h*31 + c.charCodeAt(0)) | 0; return Math.abs(h); };
+const rot = id => ((hash(id) % 11) - 5);
+const svgIcon = (key, cls='') => `<svg viewBox="0 0 64 64" class="${cls}" aria-hidden="true">${(ICONS[key]||ICONS.bag).svg}</svg>`;
+// art(o) : vignette photo si l'aliment en a une, sinon sticker SVG
+const art = (o, cls='') => (o && o.photo) ? `<img src="${o.photo}" class="photo-stk ${cls}" alt="" draggable="false">` : svgIcon(o && o.icon ? o.icon : 'bag', cls);
+// mini(o) accepte une clé d'icône (string) ou un objet {icon, photo}
+const mini = (o, id='x') => `<span class="mini" style="--r:${rot(id)}deg">${typeof o === 'string' ? svgIcon(o) : art(o)}</span>`;
+
+/* ---------- Catégories : bases de plat (protéines, féculents, œufs) ---------- */
+const CAT_RE = {
+  egg: /oeuf/,
+  protein: /poulet|dinde|volaille|escalope|steak|boeuf|viande|porc|hache|saucisse|agneau|veau|poisson|saumon|thon|cabillaud|crevette|colin|jambon|lardon|tofu|pave/,
+  starch: /pates?\b|spaghetti|penne|fusilli|tagliatelle|macaroni|linguine|coquillette|gnocchi|ravioli|\briz\b|quinoa|semoule|pomme de terre|patate|lentille|boulgour|pois chiche/,
+};
+function catOf(it){ const n = norm(it.name); for (const c of ['egg','protein','starch']) if (CAT_RE[c].test(n)) return c; return 'other'; }
+const isBase = it => catOf(it) !== 'other';
+
+/* ---------- Vignette photo : recadrage carré + compression (max 200×200, WebP ou JPEG q=0.7) ---------- */
+function fileToThumb(file, size=200){
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file); const img = new Image();
+    img.onload = () => {
+      const w = img.naturalWidth, h = img.naturalHeight, side = Math.min(w, h);
+      const out = Math.min(size, side);
+      const c = document.createElement('canvas'); c.width = out; c.height = out;
+      c.getContext('2d').drawImage(img, (w - side) / 2, (h - side) / 2, side, side, 0, 0, out, out);
+      URL.revokeObjectURL(url);
+      let q = 0.7, data = c.toDataURL('image/webp', q);
+      const fmt = data.startsWith('data:image/webp') ? 'image/webp' : 'image/jpeg';
+      if (fmt === 'image/jpeg') data = c.toDataURL(fmt, q);
+      while (data.length > 60000 && q > 0.35){ q -= 0.1; data = c.toDataURL(fmt, q); }
+      res(data);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Image illisible (format non supporté ?)')); };
+    img.src = url;
+  });
+}
+
+function guessIcon(name){ const n = norm(name); for (const [re,k] of ICON_RULES) if (re.test(n)) return k; return 'bag'; }
+function guessZone(name){ const n = norm(name); for (const [re,z] of ZONE_RULES) if (re.test(n)) return z; return 'placards'; }
+function guessMode(name){ const n = norm(name); for (const [re,u] of UNIT_RULES) if (re.test(n)) return {mode:'units', unit:u}; return {mode:'fraction', unit:''}; }
+function snapFrac(v){ let best = FRACS[0]; for (const f of FRACS) if (Math.abs(f.v - v) < Math.abs(best.v - v)) best = f; return best.v; }
+function fracLabel(v){ return FRACS.find(f => f.v === snapFrac(v)).label; }
+function unitWord(it, n){ let u = it.unit || ''; if (!u) return ''; if (n <= 1 && /s$/.test(u)) u = u.replace(/s$/,''); return u; }
+function qtyText(it, n = it.qty){ const u = unitWord(it, n); return u ? `${n} ${u}` : `x${n}`; }
+function isLow(it){ return it.mode === 'units' ? it.qty <= 1 : it.frac <= 0.25; }
+function stateText(it){ return it.mode === 'units' ? qtyText(it) : fracLabel(it.frac); }
+
+function makeItem(p){
+  const name = (p.name || 'Aliment').trim();
+  const g = guessMode(name);
+  const mode = p.mode === 'units' || p.mode === 'fraction' ? p.mode : g.mode;
+  return {
+    id: p.id || uid(), name,
+    zone: ZONES[p.zone] ? p.zone : guessZone(name),
+    mode,
+    qty: Number.isFinite(Number(p.qty)) ? Math.max(0, Math.round(Number(p.qty))) : 1,
+    unit: p.unit ?? (mode === 'units' ? g.unit : ''),
+    frac: snapFrac(Number(p.frac ?? p.fraction ?? 1) || 1),
+    icon: ICONS[p.icon] ? p.icon : guessIcon(name),
+    iconLocked: !!p.iconLocked,
+    // Vignette photo facultative : uniquement une petite image déjà compressée (≤ 200 px), jamais l'original
+    photo: (typeof p.photo === 'string' && /^data:image\/(webp|jpeg);base64,/.test(p.photo) && p.photo.length < 120000) ? p.photo : '',
+    addedAt: p.addedAt || Date.now(),
+  };
+}
+
+/* =====================================================================
+   ÉTAT & SAUVEGARDE (localStorage)
+   ===================================================================== */
+function seedItems(){
+  return [
+    makeItem({ name:'Œufs', zone:'frigo', mode:'units', qty:6, unit:'œufs', icon:'egg' }),
+    makeItem({ name:'Filets de poulet', zone:'frigo', mode:'units', qty:2, unit:'filets', icon:'chicken' }),
+    makeItem({ name:'Beurre', zone:'frigo', mode:'fraction', frac:0.5, icon:'butter' }),
+    makeItem({ name:'Lait', zone:'frigo', mode:'fraction', frac:0.25, icon:'milk' }),
+    makeItem({ name:'Gnocchis', zone:'frigo', mode:'fraction', frac:1, icon:'gnocchi' }),
+    makeItem({ name:'Pâtes', zone:'placards', mode:'fraction', frac:0.75, icon:'pasta' }),
+    makeItem({ name:'Huile d’olive', zone:'placards', mode:'fraction', frac:0.5, icon:'oil' }),
+    makeItem({ name:'Sauce tomate', zone:'placards', mode:'fraction', frac:1, icon:'jar' }),
+  ];
+}
+function defaultState(){ return { version:1, items:seedItems(), shopping:[], settings:{ apiKey:'', model:DEFAULT_MODEL, hideBanner:false } }; }
+function normalizeState(s){
+  const d = defaultState();
+  return {
+    version: 1,
+    items: Array.isArray(s.items) ? s.items.map(makeItem) : d.items,
+    shopping: Array.isArray(s.shopping) ? s.shopping.filter(x => x && x.name).map(x => ({ id:x.id||uid(), name:String(x.name), done:!!x.done })) : [],
+    settings: Object.assign({}, d.settings, s.settings || {}),
+  };
+}
+/* ---------- IndexedDB (principal) → localStorage (secours) → mémoire (dernier recours) ---------- */
+const DB_NAME = 'ma-cuisine', DB_STORE = 'kv', DB_KEY = 'state';
+let state = defaultState();
+let storageMode = 'memory';   // 'idb' | 'local' | 'memory'
+let storageError = '';         // dernier problème rencontré (affiché dans les réglages)
+let dbPromise = null;
+
+function idbOpen(){
+  return new Promise((res, rej) => {
+    if (!('indexedDB' in window) || !window.indexedDB) return rej(new Error('IndexedDB n’est pas disponible dans ce navigateur.'));
+    let req;
+    try { req = indexedDB.open(DB_NAME, 1); } catch(e){ return rej(e); }
+    req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains(DB_STORE)) req.result.createObjectStore(DB_STORE); };
+    req.onsuccess = () => { const d = req.result; d.onversionchange = () => { d.close(); dbPromise = null; }; res(d); };
+    req.onerror = () => rej(req.error || new Error('Ouverture d’IndexedDB impossible.'));
+    req.onblocked = () => rej(new Error('IndexedDB est bloquée par un autre onglet de l’application.'));
+  });
+}
+function db(){ if (!dbPromise) dbPromise = idbOpen().catch(e => { dbPromise = null; throw e; }); return dbPromise; }
+async function idbGet(key){
+  const d = await db();
+  return new Promise((res, rej) => { const r = d.transaction(DB_STORE, 'readonly').objectStore(DB_STORE).get(key); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+}
+async function idbSet(key, val){
+  const d = await db();
+  return new Promise((res, rej) => {
+    const tx = d.transaction(DB_STORE, 'readwrite');
+    tx.objectStore(DB_STORE).put(val, key);
+    tx.oncomplete = () => res();
+    tx.onerror = () => rej(tx.error);
+    tx.onabort = () => rej(tx.error || new Error('Écriture annulée par le navigateur.'));
+  });
+}
+function readLegacy(){ try { const raw = localStorage.getItem(LS_KEY); return raw ? JSON.parse(raw) : null; } catch(e){ return null; } }
+function localWorks(){ try { localStorage.setItem('__mc_test', '1'); localStorage.removeItem('__mc_test'); return true; } catch(e){ return false; } }
+
+async function initStorage(){
+  try {
+    let s = await idbGet(DB_KEY);
+    storageMode = 'idb';
+    if (!s){
+      // Première ouverture avec IndexedDB : on récupère l'ancienne sauvegarde localStorage si elle existe
+      const legacy = readLegacy();
+      s = legacy || defaultState();
+      await idbSet(DB_KEY, JSON.parse(JSON.stringify(s)));
+      if (legacy) try { localStorage.removeItem(LS_KEY); } catch(e){}
+    }
+    state = normalizeState(s);
+    storageError = '';
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  } catch(e){
+    storageError = describeStorageError(e);
+    if (localWorks()){ storageMode = 'local'; const legacy = readLegacy(); state = legacy ? normalizeState(legacy) : defaultState(); }
+    else { storageMode = 'memory'; state = defaultState(); }
+  }
+}
+function isQuota(e){ return !!e && (e.name === 'QuotaExceededError' || e.code === 22 || /quota/i.test(e.message || '')); }
+function describeStorageError(e){
+  if (isQuota(e)) return 'Le stockage du navigateur est plein.';
+  if (e && e.name === 'SecurityError') return 'Le navigateur bloque le stockage dans ce contexte (aperçu, navigation privée stricte ou cookies bloqués).';
+  return (e && e.message) || 'Erreur de stockage inconnue.';
+}
+
+let saveTimer = null, lastErrToast = 0;
+function save(){ clearTimeout(saveTimer); saveTimer = setTimeout(flushSave, 150); }
+async function flushSave(){
+  clearTimeout(saveTimer); saveTimer = null;
+  if (storageMode === 'memory') return;
+  const data = JSON.parse(JSON.stringify(state));
+  try {
+    if (storageMode === 'idb') await idbSet(DB_KEY, data);
+    else localStorage.setItem(LS_KEY, JSON.stringify(data));
+    if (storageError){ storageError = ''; renderHeader(); }
+  } catch(e){
+    storageError = describeStorageError(e);
+    renderHeader();
+    if (Date.now() - lastErrToast > 15000){
+      lastErrToast = Date.now();
+      toast(`⚠️ ${esc(storageError)} La dernière modification n’est pas sauvegardée.`, { action:'Réglages', onAction: openSettings, ms:9000 });
+    }
+  }
+}
+// Écrit tout de suite si l'onglet se ferme ou passe en arrière-plan
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && saveTimer) flushSave(); });
+window.addEventListener('pagehide', () => { if (saveTimer) flushSave(); });
+
+async function resetStorage(){
+  const keep = { apiKey: state.settings.apiKey, model: state.settings.model };
+  clearTimeout(saveTimer); saveTimer = null;
+  try { if (dbPromise) (await dbPromise).close(); } catch(e){}
+  dbPromise = null;
+  await new Promise(res => {
+    try { const r = indexedDB.deleteDatabase(DB_NAME); r.onsuccess = r.onerror = r.onblocked = () => res(); } catch(e){ res(); }
+  });
+  try { localStorage.removeItem(LS_KEY); } catch(e){}
+  await initStorage();
+  Object.assign(state.settings, keep);
+  await flushSave();
+  rerender();
+}
+const getItem = id => state.items.find(i => i.id === id);
+const hasKey = () => !!(state.settings.apiKey || '').trim();
+function snapshot(){ return JSON.stringify({ items:state.items, shopping:state.shopping }); }
+function restore(snap){ const s = JSON.parse(snap); state.items = s.items; state.shopping = s.shopping; commit(); }
+function commit(){ save(); rerender(); }
+function addToShopping(name){
+  if (!state.shopping.some(s => norm(s.name) === norm(name) && !s.done)) state.shopping.unshift({ id:uid(), name, done:false });
+}
+
+/* =====================================================================
+   RENDU : CUISINE
+   ===================================================================== */
+const COUNTER_SVG = `<svg viewBox="0 0 120 80" aria-hidden="true"><rect x="8" y="64" width="60" height="6" rx="3" fill="#3A3445"/><path d="M14 40h48v18a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8z" fill="#FF6B4A"/><rect x="10" y="36" width="56" height="7" rx="3.5" fill="#E2553A"/><rect x="32" y="29" width="12" height="8" rx="3" fill="#E2553A"/><path d="M28 24q-4-6 0-12M38 22q-4-6 0-12M48 24q-4-6 0-12" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/><rect x="80" y="44" width="30" height="26" rx="5" fill="#E9B27C"/><path d="M95 44c-10-6-14-20-6-28 2 10 6 14 6 14s2-14 12-18c2 12-2 26-12 32z" fill="#58A35A"/><path d="M95 44c-2-8 2-16 8-20" stroke="#3E7D41" stroke-width="2.5" fill="none"/></svg>
+<svg viewBox="0 0 80 80" aria-hidden="true"><rect x="20" y="38" width="30" height="32" rx="6" fill="#8FD3C2"/><path d="M28 38l-6-28M35 38V6M42 38l7-26" stroke="#C98A52" stroke-width="4" stroke-linecap="round"/><ellipse cx="22" cy="9" rx="5" ry="7" fill="#C98A52"/><path d="M49 12l4-6" stroke="#9AA" stroke-width="4" stroke-linecap="round"/></svg>`;
+
+function minis(items, n){
+  if (!items.length) return '<span class="empty-hint">vide</span>';
+  let h = items.slice(0, n).map(i => mini(i, i.id)).join('');
+  if (items.length > n) h += `<span class="more">+${items.length - n}</span>`;
+  return h;
+}
+function byZone(z){ return state.items.filter(i => i.zone === z); }
+
+function renderKitchen(){
+  const P = byZone('placards'), F = byZone('frigo'), C = byZone('congel');
+  const half = Math.ceil(Math.min(P.length, 8) / 2);
+  $('#kitchen').innerHTML = `
+    <button class="zone-tile placards" data-zone="placards" aria-label="Ouvrir les placards (${P.length} aliments)">
+      <div class="cab-door"><div class="glass">${P.length ? minis(P.slice(0, half), 4) : '<span class="empty-hint">vide</span>'}</div><span class="knob"></span></div>
+      <div class="cab-door"><div class="glass">${P.length > half ? minis(P.slice(half), 4) : ''}</div><span class="knob"></span></div>
+      <span class="zone-label">Placards <b>${P.length}</b></span>
+    </button>
+    <div class="counter" aria-hidden="true">${COUNTER_SVG}</div>
+    <div class="lower" aria-hidden="true">
+      <div class="oven"><div class="knobs"><i></i><i></i><i></i><i></i></div><div class="win"></div></div>
+      <div class="drawer"><i></i><i></i></div>
+    </div>
+    <button class="zone-tile fridge" data-zone="frigo" aria-label="Ouvrir le frigo (${F.length} aliments)">
+      <span class="fridge-handle"></span>
+      <div class="magnets">${minis(F, 8)}</div>
+      <span class="zone-label">Frigo <b>${F.length}</b></span>
+    </button>
+    <button class="zone-tile freezer" data-zone="congel" aria-label="Ouvrir le congélateur (${C.length} aliments)">
+      <span class="drawer-handle"></span>
+      <div class="frost-minis">${minis(C, 5)}</div>
+      <span class="zone-label">Congélo <b>${C.length}</b></span>
+    </button>`;
+  $$('#kitchen .zone-tile').forEach(b => b.onclick = () => openZone(b.dataset.zone, b));
+}
+
+function renderHeader(){
+  const n = state.items.length;
+  const storePill = (storageMode === 'memory' || storageError) ? ' <span class="pill warn">⚠ Non sauvegardé</span>' : '';
+  $('#subtitle').innerHTML = `${n} aliment${n>1?'s':''} en stock · ${hasKey() ? '<span class="pill ai">● IA active</span>' : '<span class="pill demo">Mode démo</span>'}${storePill}`;
+  const open = state.shopping.filter(s => !s.done).length;
+  $('#btnShop').innerHTML = UI.cart + (open ? `<span class="dot">${open}</span>` : '');
+  $('#btnSettings').innerHTML = UI.gear;
+  $('#btnAdd').innerHTML = `${UI.camera}<span>+ Ajouter / Prendre en photo</span>`;
+  $('#btnCook').innerHTML = `${UI.pan}<span>Que cuisiner ?</span>`;
+  const banner = $('#demoBanner');
+  if (storageMode === 'memory' || storageError){
+    banner.classList.add('store-banner');
+    banner.innerHTML = `<div><span style="font-size:22px">⚠️</span><span><b>Sauvegarde impossible.</b> ${esc(storageError || 'Le navigateur bloque le stockage local ici.')} ${storageMode === 'memory' ? 'Tes modifications seront perdues à la fermeture : ouvre le fichier directement dans Chrome, Edge ou Firefox, ou exporte tes données.' : ''}</span><button class="btn small" id="bannerSettings">Réglages</button></div>`;
+    $('#bannerSettings').onclick = openSettings;
+    return;
+  }
+  banner.classList.remove('store-banner');
+  const show = !hasKey() && !state.settings.hideBanner;
+  banner.innerHTML = show ?`<div><span style="font-size:22px">🧪</span><span><b>Mode démo.</b> Tout fonctionne à la main ; le scan photo et les recettes sont simulés. Colle ta clé API dans les réglages pour la vraie IA.</span><button class="btn small" id="bannerSettings">Réglages</button><button class="btn small ghost" id="bannerHide" aria-label="Masquer">✕</button></div>` : '';
+  if (show){ $('#bannerSettings').onclick = openSettings; $('#bannerHide').onclick = () => { state.settings.hideBanner = true; commit(); }; }
+}
+
+function rerender(){ renderKitchen(); renderHeader(); if (zoneLayer) renderShelves(); }
+
+function bumpZones(zones){
+  [...new Set(zones)].forEach(z => { const el = $(`#kitchen [data-zone="${z}"]`); if (el){ el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } });
+}
+
+/* =====================================================================
+   RENDU : ZONE OUVERTE (étagères)
+   ===================================================================== */
+let zoneLayer = null, currentZone = null;
+
+function openZone(zone, fromEl){
+  if (zoneLayer) zoneLayer.remove();
+  currentZone = zone;
+  const L = document.createElement('div');
+  L.className = `zone-layer z-${zone}`;
+  if (fromEl){ const r = fromEl.getBoundingClientRect(); L.style.setProperty('--ox', `${r.left + r.width/2}px`); L.style.setProperty('--oy', `${r.top + r.height/2}px`); }
+  const doors = zone === 'placards' ? '<div class="door l"></div><div class="door r"></div>' : '<div class="door"></div>';
+  L.innerHTML = `
+    <div class="zone-head">
+      <button class="icon-btn" data-act="close" aria-label="Retour à la cuisine">${UI.back}</button>
+      <div><h2>${ZONES[zone].name}</h2><p id="zoneCount"></p></div>
+      <button class="btn primary small" data-act="add">${UI.plus} Ajouter</button>
+    </div>
+    <div class="cabinet"><div class="interior"><div id="shelfHost"></div></div>${doors}</div>`;
+  document.body.appendChild(L);
+  zoneLayer = L; lockScroll();
+  L.addEventListener('click', e => {
+    const a = e.target.closest('[data-act]');
+    if (a){ if (a.dataset.act === 'close') closeZone(); if (a.dataset.act === 'add') openAdd(currentZone); return; }
+    const s = e.target.closest('.sticker'); if (s) openItem(s.dataset.id);
+  });
+  renderShelves(true);
+}
+function closeZone(){
+  if (!zoneLayer) return;
+  const L = zoneLayer; zoneLayer = null; currentZone = null;
+  L.classList.add('closing'); setTimeout(() => L.remove(), 280); unlockScroll(); renderKitchen();
+}
+function renderShelves(first=false){
+  if (!zoneLayer) return;
+  const items = byZone(currentZone).sort((a,b) => a.addedAt - b.addedAt);
+  $('#zoneCount', zoneLayer).textContent = `${items.length} aliment${items.length>1?'s':''} · touche un sticker pour le gérer`;
+  const host = $('#shelfHost', zoneLayer);
+  if (!items.length){
+    host.innerHTML = `<div class="shelf-empty"><div class="big">🦗</div><p>${ZONES[currentZone].empty}</p></div><div class="shelves"><button class="add-tile" data-act="add">${UI.plus}Ajouter</button></div>`;
+    return;
+  }
+  host.innerHTML = `<div class="shelves">${items.map((it, i) => `
+    <button class="sticker" data-id="${it.id}" style="--r:${rot(it.id)}deg;--d:${first ? (0.55 + i*0.05) : 0}s" aria-label="${esc(it.name)}, ${esc(stateText(it))}">
+      ${art(it)}
+      <span class="nm">${esc(it.name)}</span>
+      ${badge(it)}
+    </button>`).join('')}
+    <button class="add-tile" data-act="add">${UI.plus}Ajouter</button></div>`;
+  if (!first) $$('.sticker', host).forEach(s => s.style.animation = 'none');
+}
+function badge(it){
+  const low = isLow(it) ? ' low' : '';
+  if (it.mode === 'units') return `<span class="badge${low}">${esc(qtyText(it))}</span>`;
+  return `<span class="badge${low}"><span class="gauge"><i style="width:${Math.round(it.frac*100)}%"></i></span>${fracLabel(it.frac)}</span>`;
+}
+
+/* =====================================================================
+   FENÊTRES (sheets) & TOASTS
+   ===================================================================== */
+const sheetStack = [];
+let lockCount = 0;
+function lockScroll(){ lockCount++; document.body.classList.add('locked'); }
+function unlockScroll(){ lockCount = Math.max(0, lockCount-1); if (!lockCount) document.body.classList.remove('locked'); }
+
+function openSheet(html, { cls='', onClose, label='Fenêtre' } = {}){
+  const layer = document.createElement('div');
+  layer.className = 'sheet-layer';
+  layer.style.zIndex = 100 + sheetStack.length * 2;
+  layer.innerHTML = `<div class="backdrop"></div><div class="sheet ${cls}" role="dialog" aria-modal="true" aria-label="${esc(label)}"><button class="icon-btn sheet-close" aria-label="Fermer">${UI.close}</button><div class="sheet-body">${html}</div></div>`;
+  document.body.appendChild(layer);
+  const S = { layer, body: $('.sheet-body', layer), onClose, close: () => closeSheet(S) };
+  $('.backdrop', layer).onclick = S.close;
+  $('.sheet-close', layer).onclick = S.close;
+  sheetStack.push(S); lockScroll();
+  return S;
+}
+function closeSheet(S){
+  const i = sheetStack.indexOf(S); if (i < 0) return;
+  sheetStack.splice(i, 1);
+  S.layer.classList.add('leaving'); setTimeout(() => S.layer.remove(), 230);
+  unlockScroll(); S.onClose && S.onClose();
+}
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (sheetStack.length) closeSheet(sheetStack[sheetStack.length-1]); else if (zoneLayer) closeZone();
+});
+
+function toast(msg, { action, onAction, ms=3800 } = {}){
+  const t = document.createElement('div'); t.className = 'toast';
+  t.innerHTML = `<span>${msg}</span>${action ? `<button>${esc(action)}</button>` : ''}`;
+  $('#toasts').appendChild(t);
+  const kill = () => { t.classList.add('out'); setTimeout(() => t.remove(), 250); };
+  const timer = setTimeout(kill, ms);
+  if (action) $('button', t).onclick = () => { clearTimeout(timer); kill(); onAction && onAction(); };
+}
+
+/* =====================================================================
+   FICHE ALIMENT (quantités, zone, terminé)
+   ===================================================================== */
+function openItem(id){
+  if (!getItem(id)) return;
+  let toShop = true;
+  const S = openSheet('', { cls:'item-sheet', label:'Fiche aliment' });
+  const paint = () => {
+    const it = getItem(id); if (!it){ S.close(); return; }
+    S.body.innerHTML = `
+      <div class="item-hero">
+        <div class="hero-stk">${art(it)}</div>
+        <div style="flex:1;min-width:0">
+          <input class="name-input" id="iName" value="${esc(it.name)}" aria-label="Nom de l’aliment" maxlength="60">
+          <div class="meta">${badge(it)} &nbsp;Ajouté le ${new Date(it.addedAt).toLocaleDateString('fr-FR', { day:'numeric', month:'long' })}</div>
+        </div>
+      </div>
+
+      <div class="field-label">Rangé dans</div>
+      <div class="seg">${Object.entries(ZONES).map(([k,z]) => `<button data-act="zone" data-v="${k}" class="${it.zone===k?'on':''}"><span class="zdot" style="background:${z.color}"></span>${z.name}</button>`).join('')}</div>
+
+      <div class="field-label">Comment je compte ?</div>
+      <div class="seg">
+        <button data-act="mode" data-v="units" class="${it.mode==='units'?'on':''}">🔢 Unités</button>
+        <button data-act="mode" data-v="fraction" class="${it.mode==='fraction'?'on':''}">🥛 Entamé</button>
+      </div>
+
+      ${it.mode === 'units' ? `
+        <div class="field-label">Il en reste</div>
+        <div class="stepper">
+          <button class="btn rnd" data-act="minus" aria-label="Retirer un">−</button>
+          <div class="qty" aria-live="polite">${it.qty}</div>
+          <button class="btn rnd primary" data-act="plus" aria-label="Ajouter un">+</button>
+          <input class="input" id="iUnit" value="${esc(it.unit)}" placeholder="unité (ex. œufs, filets, pots)" aria-label="Nom de l’unité" maxlength="20">
+        </div>
+        ${it.qty === 0 ? '<div class="hint">Plus rien ? Appuie sur « Terminé / Mangé » ci‑dessous.</div>' : ''}
+      ` : `
+        <div class="field-label">Il en reste</div>
+        <div class="fracs">${FRACS.map(f => `<button data-act="frac" data-v="${f.v}" class="${snapFrac(it.frac)===f.v?'on':''}"><span class="vjar"><i style="height:${f.v*100}%"></i></span>${f.label}</button>`).join('')}</div>
+      `}
+
+      <button class="btn sun big" data-act="cookAround" style="margin-top:22px">🍳 Cuisiner autour de cet aliment</button>
+
+      <details class="more-opts"><summary>Changer le sticker</summary>
+        <div class="photo-actions">
+          <button class="btn small" data-act="photo">📷 ${it.photo ? 'Changer la photo' : 'Utiliser ma photo'}</button>
+          ${it.photo ? '<button class="btn small ghost" data-act="nophoto">Retirer la photo</button>' : ''}
+        </div>
+        <p class="small-print">La photo est recadrée et compressée en vignette 200 × 200 px : l’original n’est jamais enregistré.</p>
+        <div class="icon-grid">${ICON_KEYS.map(k => `<button data-act="icon" data-v="${k}" class="${!it.photo && it.icon===k?'on':''}" title="${ICONS[k].label}" aria-label="${ICONS[k].label}">${svgIcon(k)}</button>`).join('')}</div>
+      </details>
+
+      <div class="done-zone">
+        <label class="check"><input type="checkbox" id="iShop" ${toShop?'checked':''}> Ajouter à ma liste de courses</label>
+        <button class="btn danger big" data-act="done">✓ Terminé / Mangé</button>
+      </div>`;
+  };
+  paint();
+  S.body.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const it = getItem(id); if (!it) return;
+    const v = b.dataset.v;
+    switch (b.dataset.act){
+      case 'zone': if (it.zone !== v){ it.zone = v; commit(); bumpZones([v]); toast(`${esc(it.name)} → ${ZONES[v].name}`); } break;
+      case 'mode':
+        if (it.mode === v) return;
+        it.mode = v;
+        if (v === 'units'){ it.qty = Math.max(1, it.qty || 1); if (!it.unit) it.unit = guessMode(it.name).unit; }
+        else it.frac = it.frac || 1;
+        commit(); break;
+      case 'minus': it.qty = Math.max(0, it.qty - 1); commit(); break;
+      case 'plus': it.qty = it.qty + 1; commit(); break;
+      case 'frac': it.frac = Number(v); commit(); break;
+      case 'icon': it.icon = v; it.iconLocked = true; it.photo = ''; commit(); break;
+      case 'nophoto': it.photo = ''; commit(); break;
+      case 'photo':
+        pickPhoto(async file => {
+          try { const t = await fileToThumb(file, 200); const cur = getItem(id); if (!cur) return; cur.photo = t; commit(); if (S.layer.isConnected){ paint(); $('details', S.body).open = true; } toast(`📷 Vignette enregistrée (${Math.round(t.length * 0.75 / 1024)} Ko)`); }
+          catch(err){ toast('⚠️ ' + esc(err.message)); }
+        });
+        return;
+      case 'cookAround': S.close(); openRecipes({ mainId: id }); return;
+      case 'done': S.close(); finishItem(id, toShop); return;
+    }
+    const open = $('details', S.body)?.open; paint(); if (open) $('details', S.body).open = true;
+  });
+  S.body.addEventListener('change', e => {
+    const it = getItem(id); if (!it) return;
+    if (e.target.id === 'iName'){ const n = e.target.value.trim(); if (n){ it.name = n; if (!it.iconLocked) it.icon = guessIcon(n); commit(); paint(); } }
+    if (e.target.id === 'iUnit'){ it.unit = e.target.value.trim(); commit(); }
+    if (e.target.id === 'iShop') toShop = e.target.checked;
+  });
+}
+
+let photoCallback = null;
+function pickPhoto(cb){ photoCallback = cb; $('#filePhoto').click(); }
+$('#filePhoto').addEventListener('change', e => {
+  const file = e.target.files && e.target.files[0]; e.target.value = '';
+  const cb = photoCallback; photoCallback = null;
+  if (file && cb) cb(file);
+});
+
+function finishItem(id, toShop){
+  const it = getItem(id); if (!it) return;
+  const snap = snapshot();
+  const doIt = () => {
+    state.items = state.items.filter(i => i.id !== id);
+    if (toShop) addToShopping(it.name);
+    commit();
+    toast(`🍽️ ${esc(it.name)} terminé${toShop ? ' · ajouté aux courses' : ''}`, { action:'Annuler', onAction: () => restore(snap) });
+  };
+  const el = zoneLayer && $(`.sticker[data-id="${id}"]`, zoneLayer);
+  if (el){ el.classList.add('peel'); setTimeout(doIt, 420); } else doIt();
+}
+
+/* =====================================================================
+   AJOUT : PHOTO OU MANUEL
+   ===================================================================== */
+const QUICK = ['Œufs','Lait','Beurre','Yaourts','Fromage râpé','Jambon','Pâtes','Riz','Farine','Tomates','Pommes','Petits pois surgelés'];
+
+function openAdd(presetZone){
+  const f = { name:'', zone: presetZone || 'frigo', mode:'fraction', qty:1, unit:'', frac:1, icon:'bag', touchedZone: !!presetZone, touchedMode:false, touchedIcon:false };
+  const S = openSheet('', { label:'Ajouter des aliments' });
+  const paint = (focusName) => {
+    S.body.innerHTML = `
+      <h2>Ajouter des aliments</h2>
+      <p class="sub">${hasKey() ? 'Prends une photo : l’IA reconnaît chaque aliment et le range au bon endroit.' : 'Mode démo : le scan photo est simulé (ajoute ta clé API dans Réglages pour la vraie reconnaissance).'}</p>
+      <div class="add-options">
+        <button class="add-opt cam" data-act="cam"><span class="em">📸</span>Prendre en photo<small>Un ou plusieurs aliments</small></button>
+        <button class="add-opt gal" data-act="gal"><span class="em">🖼️</span>Depuis la galerie<small>Photo de courses, de ticket…</small></button>
+      </div>
+      <div class="divider">ou à la main</div>
+      <div class="field-label">Aliment</div>
+      <input class="input" id="aName" placeholder="ex. Filets de poulet, Riz basmati…" value="${esc(f.name)}" autocomplete="off" maxlength="60">
+      <div class="chips" style="margin-top:10px">${QUICK.map(q => `<button class="chip" data-act="quick" data-v="${esc(q)}">${svgIcon(guessIcon(q))}${esc(q)}</button>`).join('')}</div>
+      <div class="field-label">Où le ranger ?</div>
+      <div class="seg">${Object.entries(ZONES).map(([k,z]) => `<button data-act="zone" data-v="${k}" class="${f.zone===k?'on':''}"><span class="zdot" style="background:${z.color}"></span>${z.name}</button>`).join('')}</div>
+      <div class="field-label">Quantité</div>
+      <div class="seg"><button data-act="mode" data-v="units" class="${f.mode==='units'?'on':''}">🔢 Unités</button><button data-act="mode" data-v="fraction" class="${f.mode==='fraction'?'on':''}">🥛 Entamé</button></div>
+      <div style="margin-top:10px">${f.mode === 'units' ? `
+        <div class="stepper"><button class="btn rnd" data-act="minus">−</button><div class="qty">${f.qty}</div><button class="btn rnd primary" data-act="plus">+</button><input class="input" id="aUnit" value="${esc(f.unit)}" placeholder="unité (œufs, filets…)" maxlength="20"></div>` : `
+        <div class="fracs">${FRACS.map(x => `<button data-act="frac" data-v="${x.v}" class="${f.frac===x.v?'on':''}"><span class="vjar"><i style="height:${x.v*100}%"></i></span>${x.label}</button>`).join('')}</div>`}
+      </div>
+      <details class="more-opts"><summary>Choisir le sticker</summary><div class="icon-grid">${ICON_KEYS.map(k => `<button data-act="icon" data-v="${k}" class="${f.icon===k?'on':''}" title="${ICONS[k].label}" aria-label="${ICONS[k].label}">${svgIcon(k)}</button>`).join('')}</div></details>
+      <div class="preview-row">${mini(f.icon, f.name||'p')}<div><div class="t">${esc(f.name || 'Nouvel aliment')}</div><div class="s">${ZONES[f.zone].name} · ${f.mode==='units' ? esc(qtyText(f)) : fracLabel(f.frac)}</div></div></div>
+      <button class="btn primary big" data-act="save" style="margin-top:16px" ${f.name.trim()?'':'disabled'}>Ranger dans ${f.zone==='frigo'?'le frigo':f.zone==='congel'?'le congélateur':'les placards'}</button>`;
+    if (focusName){ const i = $('#aName', S.body); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
+  };
+  const applyName = (n) => {
+    f.name = n;
+    if (!f.touchedIcon) f.icon = guessIcon(n);
+    if (!f.touchedZone) f.zone = guessZone(n);
+    if (!f.touchedMode){ const g = guessMode(n); f.mode = g.mode; f.unit = g.unit; }
+  };
+  paint();
+  S.body.addEventListener('input', e => {
+    if (e.target.id === 'aName'){ applyName(e.target.value); paint(true); }
+    if (e.target.id === 'aUnit'){ f.unit = e.target.value; }
+  });
+  S.body.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const v = b.dataset.v, act = b.dataset.act;
+    if (act === 'cam'){ $('#fileCamera').click(); return; }
+    if (act === 'gal'){ $('#fileGallery').click(); return; }
+    if (act === 'save'){
+      if (!f.name.trim()) return;
+      const it = makeItem({ ...f, iconLocked: f.touchedIcon });
+      state.items.push(it); commit(); bumpZones([it.zone]);
+      S.close(); toast(`✨ ${esc(it.name)} rangé dans ${ZONES[it.zone].name}`);
+      return;
+    }
+    if (act === 'quick') applyName(v);
+    if (act === 'zone'){ f.zone = v; f.touchedZone = true; }
+    if (act === 'mode'){ f.mode = v; f.touchedMode = true; }
+    if (act === 'minus') f.qty = Math.max(1, f.qty - 1);
+    if (act === 'plus') f.qty++;
+    if (act === 'frac') f.frac = Number(v);
+    if (act === 'icon'){ f.icon = v; f.touchedIcon = true; }
+    const open = $('details', S.body)?.open; paint(); if (open) $('details', S.body).open = true;
+  });
+}
+
+['#fileCamera', '#fileGallery'].forEach(sel => {
+  $(sel).addEventListener('change', async e => {
+    const file = e.target.files && e.target.files[0]; e.target.value = '';
+    if (!file) return;
+    try { const dataUrl = await fileToJpeg(file, 1280); sheetStack.slice().forEach(closeSheet); openScan(dataUrl); }
+    catch(err){ toast('⚠️ ' + esc(err.message)); }
+  });
+});
+function fileToJpeg(file, max){
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file); const img = new Image();
+    img.onload = () => {
+      let w = img.naturalWidth, h = img.naturalHeight; const s = Math.min(1, max / Math.max(w, h));
+      w = Math.round(w*s); h = Math.round(h*s);
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h); URL.revokeObjectURL(url);
+      res(c.toDataURL('image/jpeg', 0.85));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Image illisible (format non supporté ?)')); };
+    img.src = url;
+  });
+}
+
+/* ---------- Scan photo ---------- */
+const DEMO_POOL = [
+  { name:'Yaourts nature', zone:'frigo', mode:'units', qty:4, unit:'pots' },
+  { name:'Riz basmati', zone:'placards', mode:'fraction', frac:1 },
+  { name:'Petits pois surgelés', zone:'congel', mode:'fraction', frac:1 },
+  { name:'Emmental râpé', zone:'frigo', mode:'fraction', frac:0.75 },
+  { name:'Tomates', zone:'frigo', mode:'units', qty:3, unit:'' },
+  { name:'Steaks hachés', zone:'congel', mode:'units', qty:4, unit:'steaks' },
+  { name:'Farine', zone:'placards', mode:'fraction', frac:0.5 },
+  { name:'Pavés de saumon', zone:'frigo', mode:'units', qty:2, unit:'pavés', icon:'fish' },
+  { name:'Glace vanille', zone:'congel', mode:'fraction', frac:0.75 },
+  { name:'Pommes', zone:'frigo', mode:'units', qty:5, unit:'' },
+  { name:'Crème fraîche', zone:'frigo', mode:'fraction', frac:1 },
+  { name:'Oignons', zone:'placards', mode:'units', qty:3, unit:'' },
+];
+
+function openScan(dataUrl){
+  const S = openSheet(`
+    <h2>Analyse de la photo</h2>
+    <p class="sub">${hasKey() ? 'Claude identifie les aliments et choisit où les ranger…' : 'Mode démo : reconnaissance simulée pour tester l’interface.'}</p>
+    <div class="scan-box"><img src="${dataUrl}" alt="Photo à analyser"><div class="veil"></div><div class="laser"></div><div class="msg"><span class="spinner"></span>Analyse en cours…</div></div>
+    <div id="scanResult"></div>`, { cls:'wide', label:'Analyse photo' });
+  let alive = true; S.onClose = () => { alive = false; };
+  const run = async () => {
+    let detected = [], note = '';
+    try {
+      if (hasKey()){
+        detected = await scanWithClaude(dataUrl);
+        note = detected.length ? `<div class="notice ok">✅ ${detected.length} aliment${detected.length>1?'s':''} reconnu${detected.length>1?'s':''} par l’IA. Vérifie puis range !</div>` : '<div class="notice err">Aucun aliment reconnu sur cette photo. Essaie avec plus de lumière, ou ajoute à la main.</div>';
+      } else {
+        await new Promise(r => setTimeout(r, 1700));
+        const pool = DEMO_POOL.slice().sort(() => Math.random() - .5);
+        detected = pool.slice(0, 2 + Math.floor(Math.random()*3)).map(makeItem);
+        note = '<div class="notice demo">🧪 Mode démo : ces aliments sont <b>simulés</b> (la photo n’est pas réellement analysée). Ajoute ta clé API dans Réglages pour la vraie reconnaissance.</div>';
+      }
+    } catch(err){
+      if (!alive) return;
+      $('.scan-box .laser', S.body)?.remove(); $('.scan-box .msg', S.body).innerHTML = '⚠️ Échec de l’analyse';
+      $('#scanResult', S.body).innerHTML = `<div class="notice err">${esc(err.message)}</div><div class="grid2"><button class="btn" data-x="retry">Réessayer</button><button class="btn primary" data-x="manual">Ajouter à la main</button></div>`;
+      $('[data-x="retry"]', S.body).onclick = () => { S.close(); openScan(dataUrl); };
+      $('[data-x="manual"]', S.body).onclick = () => { S.close(); openAdd(); };
+      return;
+    }
+    if (!alive) return;
+    $('.scan-box .laser', S.body)?.remove();
+    $('.scan-box .msg', S.body).innerHTML = '✨ Analyse terminée';
+    renderDetections(S, detected, note);
+  };
+  run();
+}
+
+function renderDetections(S, list, note){
+  const rows = list.map(it => ({ it, on:true }));
+  const host = $('#scanResult', S.body);
+  const paint = () => {
+    const n = rows.filter(r => r.on).length;
+    host.innerHTML = note + `<div class="det-list">${rows.map((r, i) => { const it = r.it; return `
+      <div class="det ${r.on?'':'off'}" style="animation-delay:${i*0.07}s">
+        <label class="check"><input type="checkbox" data-i="${i}" data-f="on" ${r.on?'checked':''} aria-label="Inclure ${esc(it.name)}"></label>
+        ${mini(it.icon, it.id)}
+        <div class="ctrl">
+          <input type="text" class="dn" value="${esc(it.name)}" data-i="${i}" data-f="name" aria-label="Nom">
+          <div class="row">
+            <select data-i="${i}" data-f="zone" aria-label="Zone">${Object.entries(ZONES).map(([k,z]) => `<option value="${k}" ${it.zone===k?'selected':''}>${z.name}</option>`).join('')}</select>
+            <select data-i="${i}" data-f="mode" aria-label="Mode">${['units','fraction'].map(m => `<option value="${m}" ${it.mode===m?'selected':''}>${m==='units'?'Unités':'Entamé'}</option>`).join('')}</select>
+            ${it.mode === 'units'
+              ? `<input type="number" min="1" value="${it.qty}" data-i="${i}" data-f="qty" aria-label="Quantité"><input type="text" class="du" value="${esc(it.unit)}" placeholder="unité" data-i="${i}" data-f="unit" aria-label="Unité">`
+              : `<select data-i="${i}" data-f="frac" aria-label="Niveau">${FRACS.map(f => `<option value="${f.v}" ${it.frac===f.v?'selected':''}>${f.label}</option>`).join('')}</select>`}
+          </div>
+        </div>
+      </div>`; }).join('')}</div>
+      <button class="btn primary big" data-x="store" style="margin-top:16px" ${n?'':'disabled'}>Ranger dans ma cuisine (${n})</button>`;
+    $('[data-x="store"]', host).onclick = () => {
+      const chosen = rows.filter(r => r.on).map(r => makeItem({ ...r.it, id: uid(), addedAt: Date.now() }));
+      state.items.push(...chosen); commit(); bumpZones(chosen.map(c => c.zone));
+      const by = Object.keys(ZONES).map(z => [z, chosen.filter(c => c.zone === z).length]).filter(x => x[1]).map(([z,c]) => `${c} ${ZONES[z].name}`).join(', ');
+      S.close(); toast(`✨ ${chosen.length} aliment${chosen.length>1?'s':''} rangé${chosen.length>1?'s':''} : ${by}`);
+    };
+  };
+  host.addEventListener('change', e => {
+    const i = e.target.dataset.i, fld = e.target.dataset.f; if (i == null) return;
+    const r = rows[i], it = r.it;
+    if (fld === 'on') r.on = e.target.checked;
+    if (fld === 'name'){ it.name = e.target.value.trim() || it.name; if (!it.iconLocked) it.icon = guessIcon(it.name); }
+    if (fld === 'zone') it.zone = e.target.value;
+    if (fld === 'mode'){ it.mode = e.target.value; if (it.mode === 'units') it.qty = Math.max(1, it.qty||1); }
+    if (fld === 'qty') it.qty = Math.max(1, parseInt(e.target.value) || 1);
+    if (fld === 'unit') it.unit = e.target.value.trim();
+    if (fld === 'frac') it.frac = Number(e.target.value);
+    paint();
+  });
+  paint();
+}
+
+/* =====================================================================
+   APPELS À L’API CLAUDE (directement depuis le navigateur)
+   ===================================================================== */
+async function callClaude({ content, schema, effort='low', maxTokens=16000 }){
+  const model = (state.settings.model || DEFAULT_MODEL).trim();
+  const headers = {
+    'content-type': 'application/json',
+    'x-api-key': state.settings.apiKey.trim(),
+    'anthropic-version': '2023-06-01',
+    'anthropic-dangerous-direct-browser-access': 'true',
+  };
+  const body = {
+    model, max_tokens: maxTokens,
+    messages: [{ role:'user', content }],
+    output_config: { effort, format: { type:'json_schema', schema } },
+  };
+  if (FALLBACK_MODELS.includes(model)){ body.fallbacks = 'default'; headers['anthropic-beta'] = 'server-side-fallback-2026-07-01'; }
+  let res;
+  try { res = await fetch('https://api.anthropic.com/v1/messages', { method:'POST', headers, body: JSON.stringify(body) }); }
+  catch(e){ throw new Error('Impossible de joindre l’API Anthropic (connexion internet ?).'); }
+  const data = await res.json().catch(() => null);
+  if (!res.ok){
+    const m = data?.error?.message || `Erreur HTTP ${res.status}`;
+    if (res.status === 401) throw new Error('Clé API invalide (401). Vérifie-la dans les Réglages.');
+    if (res.status === 429) throw new Error('Trop de requêtes (429). Réessaie dans un instant.');
+    throw new Error(`Erreur API : ${m}`);
+  }
+  if (data.stop_reason === 'refusal') throw new Error('Le modèle a refusé cette requête.');
+  if (data.stop_reason === 'max_tokens') throw new Error('Réponse trop longue, interrompue. Réessaie.');
+  const text = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+  try { return JSON.parse(text); } catch(e){ throw new Error('Réponse de l’IA illisible. Réessaie.'); }
+}
+
+const SCAN_SCHEMA = {
+  type:'object', additionalProperties:false, required:['items'],
+  properties:{ items:{ type:'array', items:{ type:'object', additionalProperties:false,
+    required:['name','zone','mode','qty','unit','fraction','icon'],
+    properties:{
+      name:{ type:'string' },
+      zone:{ type:'string', enum:['frigo','placards','congel'] },
+      mode:{ type:'string', enum:['units','fraction'] },
+      qty:{ type:'integer' },
+      unit:{ type:'string' },
+      fraction:{ type:'number' },
+      icon:{ type:'string', enum: ICON_KEYS },
+    } } } },
+};
+
+async function scanWithClaude(dataUrl){
+  const b64 = dataUrl.split(',')[1];
+  const prompt = `Tu es l'assistant d'une application personnelle de gestion de cuisine. Identifie chaque aliment ou produit alimentaire visible sur cette photo (emballages, fruits, légumes, bouteilles, boîtes…). Regroupe les exemplaires identiques en une seule entrée.
+
+Pour chaque aliment :
+- name : nom court en français avec majuscule (ex. « Œufs », « Filets de poulet », « Pâtes », « Gnocchis »).
+- zone : où le ranger. « placards » pour l'épicerie sèche à température ambiante (pâtes, riz, conserves, sauces non ouvertes, condiments, huile, farine, sucre, café…) ; « frigo » pour le frais (œufs, lait, beurre, fromages, yaourts, crème, viande et poisson frais, gnocchis frais, charcuterie, légumes fragiles…) ; « congel » pour les surgelés.
+- mode : « units » si l'aliment se compte à l'unité (œufs, filets, pots, boîtes, steaks, fruits), sinon « fraction » (paquet, bouteille, plaquette, brique).
+- qty : nombre d'unités visibles (1 si mode fraction).
+- unit : nom de l'unité au pluriel en minuscules (ex. « œufs », « filets », « pots », « boîtes ») ou chaîne vide.
+- fraction : niveau restant estimé parmi 1, 0.75, 0.5, 0.33, 0.25, 0.1 (1 si neuf ou si mode units).
+- icon : l'icône la plus proche parmi la liste autorisée (egg, chicken, butter, milk, gnocchi, pasta, oil, jar = sauce/bocal, rice, cheese, yogurt, apple = fruit, carrot = légume, leaf, tomato, potato, onion, lemon, bread, fish, meat, ham, frozen, icecream, pizza, choco, coffee, flour, can, bottle = condiment, drink, bag = autre).
+
+S'il n'y a aucun aliment, renvoie une liste vide.`;
+  const out = await callClaude({
+    content: [ { type:'image', source:{ type:'base64', media_type:'image/jpeg', data:b64 } }, { type:'text', text:prompt } ],
+    schema: SCAN_SCHEMA, effort:'low',
+  });
+  return (out.items || []).filter(x => x && x.name).map(x => makeItem({ ...x, frac:x.fraction, iconLocked:false }));
+}
+
+/* =====================================================================
+   RECETTES
+   ===================================================================== */
+const R = (re) => ({ re });
+const LOCAL_RECIPES = [
+  { title:'Gnocchis dorés, beurre & sauce tomate', time:12, tags:['rapide','gourmand'], desc:'Des gnocchis poêlés croustillants, nappés de sauce tomate. Le réconfort en 12 minutes.',
+    uses:[ {re:/gnocchi/, name:'Gnocchis', all:true}, {re:/beurre/, name:'Beurre', frac:0.1, units:1}, {re:/sauce tomate|coulis|passata/, name:'Sauce tomate', frac:0.5, units:1}, {re:/fromage|parmesan|emmental|mozza|comte/, name:'Fromage', frac:0.25, units:1, opt:true} ],
+    steps:['Fais fondre une noisette de beurre dans une grande poêle à feu vif.','Ajoute les gnocchis et laisse-les dorer 5 à 6 min en les retournant une fois.','Verse la sauce tomate, sale, poivre et laisse napper 2 min.','Sers aussitôt, avec un peu de fromage râpé si tu en as.'] },
+  { title:'Omelette baveuse', time:8, tags:['rapide','anti-gaspi'], desc:'Le classique express qui sauve les fins de frigo (et la fin du lait).',
+    uses:[ {re:/oeuf/, name:'Œufs', units:3, frac:0.5}, {re:/\blait\b/, name:'Lait', frac:0.1, units:1}, {re:/beurre/, name:'Beurre', frac:0.05, units:1}, {re:/fromage|emmental|comte|gruyere/, name:'Fromage', frac:0.25, units:1, opt:true}, {re:/jambon|lardon/, name:'Jambon', units:2, frac:0.25, opt:true} ],
+    steps:['Bats les œufs avec un trait de lait, sel et poivre.','Fais mousser le beurre dans une poêle à feu moyen.','Verse les œufs, ramène les bords vers le centre avec une spatule.','Retire du feu quand le centre est encore baveux, plie et sers.'] },
+  { title:'Pâtes au poulet & sauce tomate', time:20, tags:['gourmand'], desc:'Un plat complet et généreux, parfait pour un soir de semaine.',
+    uses:[ {re:/pates?\b|spaghetti|penne|fusilli|tagliatelle|macaroni/, name:'Pâtes', frac:0.25, units:1}, {re:/poulet|dinde/, name:'Poulet', units:2, frac:0.5}, {re:/sauce tomate|coulis|passata/, name:'Sauce tomate', frac:0.5, units:1}, {re:/huile/, name:'Huile d’olive', frac:0.05, units:0}, {re:/oignon|\bail\b/, name:'Oignon', units:1, frac:0.25, opt:true} ],
+    steps:['Fais cuire les pâtes dans une grande casserole d’eau salée.','Coupe le poulet en dés et fais-le dorer 6 à 7 min dans un filet d’huile d’olive.','Ajoute la sauce tomate, sale, poivre et laisse mijoter 5 min.','Égoutte les pâtes, mélange-les à la sauce et sers bien chaud.'] },
+  { title:'Pâtes ail & huile d’olive', time:12, tags:['rapide','anti-gaspi'], desc:'Trois fois rien, un maximum de goût : l’aglio e olio des soirs pressés.',
+    uses:[ {re:/pates?\b|spaghetti|penne|fusilli|linguine/, name:'Pâtes', frac:0.25, units:1}, {re:/huile/, name:'Huile d’olive', frac:0.1, units:0}, {re:/\bail\b/, name:'Ail', units:1, frac:0.25, opt:true}, {re:/fromage|parmesan/, name:'Parmesan', frac:0.25, units:1, opt:true} ],
+    steps:['Fais cuire les pâtes al dente.','Pendant ce temps, fais chauffer doucement l’huile d’olive (avec de l’ail émincé si tu en as).','Égoutte les pâtes en gardant une louche d’eau de cuisson.','Mélange pâtes, huile et un peu d’eau de cuisson pour lier. Poivre généreusement.'] },
+  { title:'Poulet poêlé au beurre', time:18, tags:['gourmand'], desc:'Des filets dorés et juteux, arrosés de beurre noisette.',
+    uses:[ {re:/poulet|dinde/, name:'Poulet', units:2, frac:0.5}, {re:/beurre/, name:'Beurre', frac:0.15, units:1}, {re:/\bail\b|herbe|thym/, name:'Ail / herbes', units:1, frac:0.1, opt:true} ],
+    steps:['Sale et poivre les filets de poulet.','Fais-les dorer 5 min par face dans une noisette de beurre.','Baisse le feu, ajoute le reste du beurre et arrose le poulet pendant 3 min.','Laisse reposer 2 min avant de trancher.'] },
+  { title:'Crêpes maison', time:25, tags:['gourmand','anti-gaspi'], desc:'Idéal pour finir le lait et les œufs avant qu’ils ne se perdent.',
+    uses:[ {re:/farine/, name:'Farine', frac:0.25, units:1}, {re:/oeuf/, name:'Œufs', units:2, frac:0.25}, {re:/\blait\b/, name:'Lait', frac:0.5, units:1}, {re:/beurre/, name:'Beurre', frac:0.05, units:1}, {re:/sucre/, name:'Sucre', frac:0.05, units:0, opt:true} ],
+    steps:['Fouette la farine avec les œufs.','Ajoute le lait petit à petit pour éviter les grumeaux, puis un peu de beurre fondu.','Laisse reposer la pâte 10 min si tu peux.','Cuis les crêpes dans une poêle chaude légèrement beurrée, 1 min par face.'] },
+  { title:'Œufs cocotte à la tomate', time:14, tags:['rapide','anti-gaspi'], desc:'Des œufs fondants posés sur un lit de sauce tomate.',
+    uses:[ {re:/oeuf/, name:'Œufs', units:2, frac:0.25}, {re:/sauce tomate|coulis|passata/, name:'Sauce tomate', frac:0.25, units:1}, {re:/beurre/, name:'Beurre', frac:0.05, units:1}, {re:/fromage|emmental|parmesan/, name:'Fromage', frac:0.1, units:1, opt:true} ],
+    steps:['Préchauffe le four à 180 °C (ou utilise une petite poêle couverte).','Beurre des ramequins, verse 2 cuillères de sauce tomate dans chacun.','Casse un œuf par-dessus, sale, poivre (et ajoute du fromage).','Enfourne 8 à 10 min : le blanc doit être pris, le jaune coulant.'] },
+  { title:'Gratin de gnocchis', time:25, tags:['gourmand'], desc:'Gnocchis, sauce tomate et fromage fondu qui file.',
+    uses:[ {re:/gnocchi/, name:'Gnocchis', all:true}, {re:/sauce tomate|coulis|passata/, name:'Sauce tomate', frac:0.5, units:1}, {re:/fromage|emmental|mozza|parmesan/, name:'Fromage râpé', frac:0.5, units:1} ],
+    steps:['Préchauffe le four à 200 °C.','Mélange les gnocchis crus avec la sauce tomate dans un plat.','Couvre de fromage râpé.','Enfourne 18 à 20 min jusqu’à ce que ce soit gratiné.'] },
+  { title:'Riz sauté aux œufs', time:15, tags:['rapide','anti-gaspi'], desc:'Le meilleur ami des restes de riz et des fonds de placard.',
+    uses:[ {re:/\briz\b/, name:'Riz', frac:0.25, units:1}, {re:/oeuf/, name:'Œufs', units:2, frac:0.25}, {re:/huile/, name:'Huile', frac:0.05, units:0}, {re:/petits pois|legume|carotte/, name:'Légumes', frac:0.25, units:1, opt:true} ],
+    steps:['Fais cuire le riz (ou utilise un reste de riz froid).','Fais chauffer l’huile dans une poêle, brouille les œufs et réserve.','Fais sauter le riz 3 min à feu vif (avec des légumes si tu en as).','Remets les œufs, assaisonne (sauce soja si dispo) et sers.'] },
+  { title:'Pâtes au beurre & parmesan', time:10, tags:['rapide'], desc:'La simplicité absolue, crémeuse et réconfortante.',
+    uses:[ {re:/pates?\b|spaghetti|penne|tagliatelle|fusilli/, name:'Pâtes', frac:0.25, units:1}, {re:/beurre/, name:'Beurre', frac:0.1, units:1}, {re:/fromage|parmesan|emmental/, name:'Parmesan', frac:0.25, units:1, opt:true} ],
+    steps:['Fais cuire les pâtes.','Égoutte en gardant un peu d’eau de cuisson.','Mélange hors du feu avec le beurre et le fromage, en ajoutant un peu d’eau pour rendre crémeux.','Poivre et déguste.'] },
+  { title:'Poulet à la crème', time:25, tags:['gourmand'], desc:'Un grand classique onctueux à servir avec des pâtes ou du riz.',
+    uses:[ {re:/poulet|dinde/, name:'Poulet', units:2, frac:0.5}, {re:/creme/, name:'Crème', frac:0.5, units:1}, {re:/beurre/, name:'Beurre', frac:0.05, units:1, opt:true}, {re:/champignon|oignon/, name:'Oignon / champignons', units:1, frac:0.25, opt:true} ],
+    steps:['Coupe le poulet en morceaux et fais-le dorer dans un peu de beurre.','Ajoute oignon ou champignons si tu en as, laisse revenir 3 min.','Verse la crème, sale, poivre et laisse mijoter 10 min à feu doux.','Sers avec des pâtes, du riz ou du pain.'] },
+  { title:'Pain perdu', time:15, tags:['anti-gaspi','gourmand'], desc:'La meilleure façon de sauver du pain rassis.',
+    uses:[ {re:/\bpain|baguette|brioche/, name:'Pain', frac:0.5, units:2}, {re:/oeuf/, name:'Œufs', units:2, frac:0.25}, {re:/\blait\b/, name:'Lait', frac:0.25, units:1}, {re:/beurre/, name:'Beurre', frac:0.05, units:1} ],
+    steps:['Bats les œufs avec le lait (et un peu de sucre).','Trempe les tranches de pain des deux côtés.','Fais-les dorer 2 min par face dans du beurre.','Sers tiède, nature ou avec de la confiture.'] },
+];
+
+// Si un ingrédient principal est choisi et qu'il correspond, il est toujours pris en priorité
+function matchItem(re, used, main){
+  if (main && !used.has(main.id) && re.test(norm(main.name))) return main;
+  return state.items.find(i => !used.has(i.id) && re.test(norm(i.name)));
+}
+
+// Calcule l'effet d'une utilisation sur un aliment
+function previewUse(it, u){
+  if (it.mode === 'units'){
+    let n = u.all ? it.qty : (u.units > 0 ? u.units : (u.frac > 0 ? Math.max(1, Math.round(u.frac * it.qty)) : 1));
+    n = Math.min(n, it.qty);
+    const after = it.qty - n;
+    return { removed: after <= 0, after, text: after <= 0 ? 'terminé' : qtyText(it, after), amount: qtyText(it, n) };
+  }
+  const f = u.all ? it.frac : (u.frac > 0 ? u.frac : 0.25);
+  const raw = it.frac - f;
+  const removed = raw < 0.07;
+  const after = removed ? 0 : snapFrac(raw);
+  const amount = (u.all || f >= it.frac - 0.01) ? 'tout' : f <= 0.1 ? 'un peu' : `≈ ${fracLabel(f)}`;
+  return { removed, after, text: removed ? 'terminé' : fracLabel(after), amount };
+}
+function gaspiScore(it, pv){
+  let s = 0;
+  if (it.mode === 'fraction' && it.frac <= 0.34) s += 2;
+  if (it.mode === 'units' && it.qty <= 2) s += 1;
+  if (it.zone === 'frigo') s += 1;
+  if (pv.removed) s += 1;
+  return s;
+}
+
+function passesFilter(r, filter, gaspi){
+  if (filter === 'rapide' && r.time > 15) return false;
+  if (filter === 'gourmand' && !r.tags.includes('gourmand')) return false;
+  if (filter === 'antigaspi' && gaspi < 2) return false;
+  return true;
+}
+const useOf = (it, spec) => { const pv = previewUse(it, spec); return { itemId: it.id, name: it.name, icon: it.icon, photo: it.photo, spec, amount: pv.amount, _pv: pv }; };
+
+// Toutes les recettes possibles avec le stock, triées de la plus pertinente à la moins pertinente
+function allLocalRecipes(filter, mainId){
+  const main = mainId ? getItem(mainId) : null;
+  const jitter = () => 0;
+  const out = [];
+  for (const r of LOCAL_RECIPES){
+    const used = new Set(); const uses = []; const missing = []; let req = 0, have = 0, gaspi = 0;
+    for (const u of r.uses){
+      const it = matchItem(u.re, used, main);
+      if (!u.opt) req++;
+      if (it){ used.add(it.id); if (!u.opt) have++; const x = useOf(it, u); gaspi += gaspiScore(it, x._pv); uses.push(x); }
+      else if (!u.opt) missing.push(u.name);
+    }
+    if (have === 0 || missing.length > 1 || (missing.length === 1 && req <= 2)) continue;
+    if (main && !used.has(main.id)) continue;               // doit tourner autour de l'ingrédient principal
+    if (!passesFilter(r, filter, gaspi)) continue;
+    const score = have * 2 - missing.length * 4 + gaspi * (filter === 'antigaspi' ? 2 : 0.6) + jitter(r.title) + 10;
+    out.push({ title:r.title, time:r.time, tags:r.tags, desc:r.desc, uses, missing, steps:r.steps, score, mainId: main ? main.id : null });
+  }
+  // Recettes « sur mesure » : autour de l'ingrédient principal, ou sinon autour de chaque base du stock
+  // (protéines, œufs, féculents) pour avoir beaucoup plus de variété
+  const centers = main ? [main] : state.items.filter(isBase);
+  for (const c of centers){
+    for (const g of genericRecipes(c)){
+      if (out.some(o => norm(o.title) === norm(g.title))) continue;
+      const gaspi = g.uses.reduce((s, u) => s + gaspiScore(getItem(u.itemId), u._pv), 0);
+      if (!passesFilter(g, filter, gaspi)) continue;
+      out.push({ ...g, score: gaspi * (filter === 'antigaspi' ? 2 : 0.6) + g.uses.length, mainId: main ? main.id : null });
+    }
+  }
+  return out.sort((a,b) => b.score - a.score);
+}
+
+// 3 recettes en écartant celles déjà montrées (« Autres idées ») ; quand on a fait le tour, on recommence
+function localRecipes(filter, seen, mainId){
+  const all = allLocalRecipes(filter, mainId);
+  const seenSet = seen instanceof Set ? seen : new Set();
+  let fresh = all.filter(r => !seenSet.has(norm(r.title)));
+  let cycled = false;
+  if (!fresh.length && all.length){ fresh = all; cycled = true; }
+  const pick = fresh.slice(0, 3);
+  if (pick.length < 3) for (const r of all) { if (pick.length >= 3) break; if (!pick.includes(r)) pick.push(r); }
+  pick.cycled = cycled; pick.total = all.length;
+  return pick;
+}
+
+/* ---------- Recettes « sur mesure » autour d'un ingrédient principal (mode sans IA) ---------- */
+function genericRecipes(main){
+  const lc = s => s.charAt(0).toLowerCase() + s.slice(1);
+  const de = s => (/^[aeiouyh]/.test(norm(s)) ? 'd’' : 'de ') + lc(s);
+  const M = main.name, m = lc(M);
+  const excl = new Set([main.id]);
+  const find = re => { const it = state.items.find(i => !excl.has(i.id) && re.test(norm(i.name))); return it || null; };
+  const starch = find(CAT_RE.starch);
+  const protein = find(CAT_RE.protein);
+  const egg = find(CAT_RE.egg);
+  const butter = find(/beurre/), oil = find(/huile/), fat = butter || oil;
+  const tomato = find(/sauce tomate|coulis|passata|pulpe/), cream = find(/creme(?! glacee)/), sauce = tomato || cream;
+  const cheese = find(/fromage|emmental|parmesan|mozza|comte|gruyere|chevre|feta/);
+  const veg = find(/carotte|courgette|poivron|legume|champignon|^tomates?$|salade|epinard|petits pois|brocoli|haricot|aubergine/);
+  const arom = find(/oignon|\bail\b|echalote/);
+  const fatTxt = fat ? (fat === butter ? 'une noisette de beurre' : 'un filet d’huile') : 'une poêle bien chaude';
+  const cat = catOf(main);
+  const mainSpec = cat === 'egg' ? { units:3, frac:0.5 } : cat === 'protein' ? { units:2, frac:0.5 } : cat === 'starch' ? { units:1, frac:0.25 } : { units:1, frac:0.25 };
+  const R = [];
+  const mk = (title, time, tags, desc, parts, steps) => {
+    const uses = parts.filter(p => p && p[0]).map(([it, spec]) => useOf(it, spec));
+    R.push({ title, time, tags, desc, uses, missing:[], steps: steps.filter(Boolean), generic:true });
+  };
+  const sauceTxt = sauce === cream ? 'à la crème' : 'à la sauce tomate';
+
+  if (cat === 'protein'){
+    if (starch) mk(`${M} à la poêle & ${lc(starch.name)}`, 20, ['gourmand'], `Un plat complet autour ${de(M)}, avec ${lc(starch.name)} en accompagnement.`,
+      [[main, mainSpec], [starch, {frac:0.25, units:1}], [fat, {frac:0.1, units:1}], [arom, {units:1, frac:0.1}]],
+      [`Fais cuire ${lc(starch.name)} selon les indications du paquet.`, `Assaisonne ${m} (sel, poivre, épices) et saisis-le dans ${fatTxt} jusqu’à cuisson à cœur.`, arom ? `Ajoute ${lc(arom.name)} émincé en fin de cuisson.` : null, `Sers bien chaud avec ${lc(starch.name)}.`]);
+    else mk(`${M} à la poêle`, 15, ['rapide'], `Tout simple, tout bon : ${m} bien doré.`,
+      [[main, mainSpec], [fat, {frac:0.1, units:1}], [arom, {units:1, frac:0.1}]],
+      [`Sors ${m} du frigo 10 min avant, puis assaisonne.`, `Saisis dans ${fatTxt} à feu vif, puis baisse le feu jusqu’à cuisson à cœur.`, `Laisse reposer 2 min et sers.`]);
+    if (sauce) mk(`Mijoté ${de(M)} ${sauceTxt}`, 25, ['gourmand'], `${M} fondant qui mijote ${sauceTxt}, à saucer sans modération.`,
+      [[main, mainSpec], [sauce, {frac:0.5, units:1}], [fat, {frac:0.05, units:1}], [arom, {units:1, frac:0.1}], [starch, {frac:0.25, units:1}]],
+      [`Coupe ${m} en morceaux et fais-le dorer dans ${fatTxt}.`, arom ? `Ajoute ${lc(arom.name)} émincé et laisse revenir 2 min.` : null, `Verse ${lc(sauce.name)}, sale, poivre et laisse mijoter 12 à 15 min à feu doux.`, starch ? `Sers avec ${lc(starch.name)}.` : `Sers bien chaud.`]);
+    const side = veg || egg;
+    if (side) mk(`Bowl ${de(M)} & ${lc(side.name)}`, 15, ['rapide','anti-gaspi'], `Un bol express et équilibré pour finir ce qui traîne au frigo.`,
+      [[main, mainSpec], [side, side === egg ? {units:2, frac:0.25} : {units:1, frac:0.5}], [fat, {frac:0.05, units:1}], [cheese, {frac:0.1, units:1}]],
+      [`Coupe ${m} en lanières et fais-le sauter 6 à 8 min dans ${fatTxt}.`, side === egg ? `Fais cuire les œufs (mollets ou au plat).` : `Fais sauter ou prépare ${lc(side.name)} à côté.`, `Dresse le tout dans un bol${cheese ? ', parsème de fromage' : ''} et assaisonne.`]);
+  } else if (cat === 'egg'){
+    mk('Œufs brouillés crémeux', 8, ['rapide'], 'Des œufs brouillés tout doux, prêts en quelques minutes.',
+      [[main, {units:3, frac:0.5}], [butter, {frac:0.05, units:1}], [cream || find(/\blait\b/), {frac:0.1, units:1}], [cheese, {frac:0.1, units:1}]],
+      ['Bats les œufs avec sel et poivre.', `Fais fondre ${butter ? 'le beurre' : 'un peu de matière grasse'} à feu très doux.`, 'Verse les œufs et remue sans arrêt jusqu’à une texture crémeuse.', 'Sers aussitôt, sur une tartine si tu as du pain.']);
+    if (starch) mk(`Sauté ${de(starch.name)} aux œufs`, 15, ['rapide','anti-gaspi'], `Les œufs en vedette, avec ${lc(starch.name)} pour un plat complet.`,
+      [[main, {units:2, frac:0.25}], [starch, {frac:0.25, units:1}], [fat, {frac:0.05, units:1}], [veg, {units:1, frac:0.25}]],
+      [`Fais cuire ${lc(starch.name)} et égoutte.`, `Brouille les œufs dans ${fatTxt} et réserve.`, `Fais sauter ${lc(starch.name)}${veg ? ' avec ' + lc(veg.name) : ''} 3 min, ajoute les œufs et assaisonne.`]);
+    if (veg || cheese || protein) { const g = veg || protein || cheese; mk(`Omelette garnie : ${lc(g.name)}`, 12, ['rapide','anti-gaspi'], 'Une omelette généreuse qui recycle ce qu’il te reste.',
+      [[main, {units:3, frac:0.5}], [g, {units:1, frac:0.25}], [fat, {frac:0.05, units:1}]],
+      [`Prépare ${lc(g.name)} en petits morceaux (fais-le revenir 3 min si besoin).`, 'Bats les œufs, sale et poivre.', `Verse sur la garniture dans ${fatTxt} et laisse prendre à feu moyen.`, 'Plie l’omelette et sers.']); }
+  } else if (cat === 'starch'){
+    mk(`${M} ${butter ? 'au beurre' : 'à l’huile d’olive'}${cheese ? ' & fromage' : ''}`, 12, ['rapide'], `La version la plus simple et réconfortante ${de(M)}.`,
+      [[main, mainSpec], [fat, {frac:0.1, units:1}], [cheese, {frac:0.2, units:1}]],
+      [`Fais cuire ${m} selon le paquet.`, 'Égoutte en gardant un peu d’eau de cuisson.', `Mélange avec ${butter ? 'le beurre' : 'l’huile'}${cheese ? ' et le fromage' : ''}, ajoute un peu d’eau de cuisson pour lier. Poivre et sers.`]);
+    if (sauce) mk(`${M} ${sauceTxt}${protein ? ' & ' + lc(protein.name) : ''}`, protein ? 20 : 15, ['gourmand'], `${M} ${sauceTxt} : un classique qui fait toujours plaisir.`,
+      [[main, mainSpec], [sauce, {frac:0.5, units:1}], [protein, {units:2, frac:0.5}], [arom, {units:1, frac:0.1}], [cheese, {frac:0.1, units:1}]],
+      [`Fais cuire ${m}.`, protein ? `Pendant ce temps, fais dorer ${lc(protein.name)} en morceaux.` : null, `Ajoute ${lc(sauce.name)}${arom ? ' et ' + lc(arom.name) + ' émincé' : ''}, laisse mijoter 5 min.`, `Mélange avec ${m}${cheese ? ', parsème de fromage' : ''} et sers.`]);
+    const top = protein || egg || veg;
+    if (top) mk(`Poêlée ${de(M)} & ${lc(top.name)}`, 18, ['gourmand','anti-gaspi'], `${M} sauté avec ${lc(top.name)} : simple, rapide et complet.`,
+      [[main, mainSpec], [top, top === egg ? {units:2, frac:0.25} : {units:2, frac:0.5}], [fat, {frac:0.1, units:1}], [arom, {units:1, frac:0.1}]],
+      [`Fais cuire ${m} et égoutte bien.`, `Fais revenir ${lc(top.name)} dans ${fatTxt}${arom ? ' avec ' + lc(arom.name) : ''}.`, `Ajoute ${m}, fais sauter 3 min à feu vif pour colorer et assaisonne.`]);
+  } else {
+    const base = starch || protein || egg;
+    if (base) mk(`${base.name} & ${m}`, 18, ['gourmand'], `${base.name} relevé avec ${m}, pour mettre cet ingrédient à l’honneur.`,
+      [[base, catOf(base) === 'egg' ? {units:3, frac:0.5} : {units:2, frac:0.25}], [main, mainSpec], [fat, {frac:0.05, units:1}], [arom, {units:1, frac:0.1}]],
+      [`Prépare ${lc(base.name)} (cuisson selon le produit).`, `Fais revenir ${m} dans ${fatTxt}${arom ? ' avec ' + lc(arom.name) : ''}.`, `Mélange le tout, rectifie l’assaisonnement et sers.`]);
+    if (egg) mk(`Omelette garnie : ${m}`, 10, ['rapide','anti-gaspi'], `Une omelette express pour utiliser ${m}.`,
+      [[egg, {units:3, frac:0.5}], [main, mainSpec], [fat, {frac:0.05, units:1}]],
+      [`Coupe ${m} en petits morceaux.`, 'Bats les œufs avec sel et poivre.', `Fais cuire le tout dans ${fatTxt} à feu moyen, plie et sers.`]);
+    if (['carrot','leaf','tomato','potato','onion'].includes(main.icon)) mk(`Poêlée ${de(M)}`, 15, ['rapide','anti-gaspi'], `${M} poêlé et bien assaisonné, en plat ou en accompagnement.`,
+      [[main, {units:2, frac:0.5}], [fat, {frac:0.1, units:1}], [arom, {units:1, frac:0.1}], [cheese, {frac:0.1, units:1}]],
+      [`Lave et coupe ${m} en morceaux réguliers.`, `Fais sauter dans ${fatTxt} 8 à 10 min${arom ? ' avec ' + lc(arom.name) : ''}.`, `Sale, poivre${cheese ? ', parsème de fromage' : ''} et sers.`]);
+    else if (['apple','yogurt','choco','icecream','lemon'].includes(main.icon)) mk(`Coupe gourmande : ${m}`, 5, ['rapide','gourmand'], `Un dessert minute avec ${m}.`,
+      [[main, mainSpec], [find(/yaourt|skyr|fromage blanc|glace|chocolat|pomme|banane|fruit/), {units:1, frac:0.25}]],
+      [`Prépare ${m} (coupé en morceaux si besoin).`, 'Dresse dans une coupe avec ce que tu as de sucré (yaourt, chocolat, fruits…).', 'Déguste tout de suite.']);
+  }
+  return R;
+}
+
+const RECIPE_SCHEMA = {
+  type:'object', additionalProperties:false, required:['recipes'],
+  properties:{ recipes:{ type:'array', items:{ type:'object', additionalProperties:false,
+    required:['title','time_min','tags','description','ingredients','missing','steps'],
+    properties:{
+      title:{ type:'string' }, time_min:{ type:'integer' },
+      tags:{ type:'array', items:{ type:'string', enum:['rapide','anti-gaspi','gourmand'] } },
+      description:{ type:'string' },
+      ingredients:{ type:'array', items:{ type:'object', additionalProperties:false,
+        required:['item_id','name','amount_text','units_used','fraction_used'],
+        properties:{ item_id:{type:'string'}, name:{type:'string'}, amount_text:{type:'string'}, units_used:{type:'number'}, fraction_used:{type:'number'} } } },
+      missing:{ type:'array', items:{ type:'string' } },
+      steps:{ type:'array', items:{ type:'string' } },
+    } } } },
+};
+const FILTER_TEXT = {
+  all:'Aucune contrainte particulière : varie les styles.',
+  rapide:'Uniquement des recettes RAPIDES : moins de 15 minutes au total.',
+  antigaspi:'Mode ANTI-GASPI : priorité absolue aux aliments presque finis (fraction ≤ 1/3, peu d’unités) et aux produits frais du frigo, pour qu’ils ne se perdent pas.',
+  gourmand:'Recettes GOURMANDES et réconfortantes, qui font plaisir.',
+};
+async function aiRecipes(filter, mainId, avoid = []){
+  const main = mainId ? getItem(mainId) : null;
+  const inv = state.items.map(i => `- id=${i.id} | ${i.name} | ${ZONES[i.zone].name} | ${i.mode === 'units' ? `${i.qty} unité(s)${i.unit ? ' (' + i.unit + ')' : ''} [mode unités]` : `reste ${fracLabel(i.frac)} du contenant (${i.frac}) [mode fraction]`}`).join('\n');
+  const mainRule = main ? `
+
+INGRÉDIENT PRINCIPAL IMPOSÉ : « ${main.name} » (id=${main.id}).
+Les 3 recettes DOIVENT être des plats principaux construits autour de cet aliment : il en est la base et la star, il figure dans ingredients de CHAQUE recette avec une quantité significative (sans dépasser le stock). Complète avec mes autres ingrédients et condiments disponibles. Propose 3 façons vraiment différentes de le cuisiner.` : '';
+  const prompt = `Voici l'inventaire RÉEL de ma cuisine, avec les quantités exactes :
+${inv}${mainRule}
+
+Propose exactement 3 idées de recettes réalisables principalement avec ce stock. ${FILTER_TEXT[filter]}
+Les 3 recettes doivent être vraiment différentes entre elles (technique, style, cuisine du monde…).${avoid.length ? `
+Je les ai déjà vues, NE LES REPROPOSE PAS (ni des variantes trop proches) : ${avoid.join(' ; ')}.` : ''}
+Je dispose toujours de sel, poivre, eau et épices de base : ne les mets ni dans ingredients ni dans missing.
+
+Règles :
+- ingredients : uniquement les aliments de l'inventaire utilisés. item_id = l'id exact de l'inventaire. amount_text = quantité lisible (ex. « 3 œufs », « la moitié du paquet »). units_used = nombre d'unités consommées pour un aliment en mode unités (0 sinon, jamais plus que le stock). fraction_used = part du contenant consommée entre 0 et 1 pour un aliment en mode fraction (0 sinon, jamais plus que ce qui reste).
+- missing : ingrédients importants absents de l'inventaire (au plus 1 ou 2, liste vide si possible).
+- tags : parmi rapide, anti-gaspi, gourmand.
+- time_min : durée totale réaliste en minutes.
+- steps : 3 à 6 étapes courtes et simples, au tutoiement.
+- description : une phrase appétissante.
+Réponds en français.`;
+  const out = await callClaude({ content: prompt, schema: RECIPE_SCHEMA, effort:'medium' });
+  const recipes = (out.recipes || []).slice(0, 3).map(r => ({
+    title: r.title, time: r.time_min, tags: r.tags || [], desc: r.description, steps: r.steps || [], missing: r.missing || [],
+    mainId: main ? main.id : null,
+    uses: (r.ingredients || []).map(g => {
+      const it = getItem(g.item_id) || state.items.find(i => norm(i.name) === norm(g.name));
+      return { itemId: it ? it.id : null, name: it ? it.name : g.name, icon: it ? it.icon : guessIcon(g.name), photo: it ? it.photo : '', amount: g.amount_text,
+               spec: { units: Math.max(0, Math.round(g.units_used || 0)), frac: Math.max(0, Math.min(1, g.fraction_used || 0)) } };
+    }),
+  }));
+  // L'ingrédient principal en premier dans la rangée de stickers
+  if (main) recipes.forEach(r => r.uses.sort((a, b) => (b.itemId === main.id) - (a.itemId === main.id)));
+  return recipes;
+}
+
+const recipeCache = new Map();
+function openRecipes(opts = {}){
+  let filter = 'all', seen = new Set(), current = [], mainId = (opts.mainId && getItem(opts.mainId)) ? opts.mainId : '';
+  let loadToken = 0;
+  const S = openSheet('', { cls:'wide', label:'Que cuisiner ?' });
+  const CAT_ORDER = { protein:0, egg:1, starch:2, other:3 };
+  const pickList = () => state.items.slice().sort((a, b) => CAT_ORDER[catOf(a)] - CAT_ORDER[catOf(b)] || a.name.localeCompare(b.name, 'fr'));
+  const head = () => {
+    const main = mainId ? getItem(mainId) : null;
+    return `
+    <h2>Que cuisiner ?</h2>
+    <p class="sub">${hasKey() ? '3 idées générées par l’IA à partir de ton stock réel.' : 'Mode démo : idées tirées d’un carnet de recettes intégré, adaptées à ton stock.'}</p>
+    ${state.items.length ? `
+    <div class="field-label" style="margin-top:4px">Choisir l’ingrédient principal <span style="text-transform:none;letter-spacing:0">(optionnel)</span></div>
+    <div class="main-pick" role="radiogroup" aria-label="Ingrédient principal">
+      <button class="mp ${!mainId?'on':''}" data-main="" role="radio" aria-checked="${!mainId}"><span class="dice">🎲</span><span>Au choix</span></button>
+      ${pickList().map(it => `<button class="mp ${it.id===mainId?'on':''}" data-main="${it.id}" role="radio" aria-checked="${it.id===mainId}">${mini(it, it.id)}<span>${esc(it.name)}</span>${isBase(it) ? '<i>base</i>' : ''}</button>`).join('')}
+    </div>
+    ${main ? `<p class="main-note">★ Les recettes tournent autour de : ${esc(main.name)}</p>` : ''}` : ''}
+    <div class="chips" style="margin-top:10px">${[['all','✨ Toutes'],['rapide','⚡ Rapide < 15 min'],['antigaspi','♻️ Anti-gaspi'],['gourmand','🧁 Gourmand']].map(([k,l]) => `<button class="chip ${filter===k?'on':''}" data-f="${k}">${l}</button>`).join('')}</div>
+    <div id="recList"></div>
+    <div style="display:flex;justify-content:center;margin-top:16px"><button class="btn" data-x="regen">🎲 Autres idées</button></div>`;
+  };
+  const load = async () => {
+    const token = ++loadToken;
+    if (mainId && !getItem(mainId)) mainId = '';
+    const pickScroll = $('.main-pick', S.body)?.scrollLeft || 0;
+    S.body.innerHTML = head();
+    const pick = $('.main-pick', S.body);
+    if (pick){ pick.scrollLeft = pickScroll; if (opts.mainId && !pickScroll){ $('.mp.on', pick)?.scrollIntoView({ block:'nearest', inline:'center' }); } }
+    const list = $('#recList', S.body);
+    if (!state.items.length){ list.innerHTML = '<div class="empty">Ta cuisine est vide… Ajoute quelques aliments d’abord ! 🛒</div>'; return; }
+    const key = `${filter}|${[...seen].join(",")}|${mainId}|${snapshot()}`;
+    let recipes = recipeCache.get(key);
+    if (!recipes){
+      if (hasKey()){
+        list.innerHTML = '<div class="skeleton"></div><div class="skeleton" style="animation-delay:.15s"></div><div class="skeleton" style="animation-delay:.3s"></div>';
+        try { recipes = await aiRecipes(filter, mainId, [...seen]); }
+        catch(err){ if (!S.layer.isConnected || token !== loadToken) return; list.innerHTML = `<div class="notice err">${esc(err.message)}</div><div class="notice demo">Voici des idées du carnet intégré en attendant :</div>`; recipes = localRecipes(filter, seen, mainId); current = recipes; list.insertAdjacentHTML('beforeend', recipes.map(recipeCard).join('')); bindCards(list, recipes); return; }
+      } else recipes = localRecipes(filter, seen, mainId);
+      recipeCache.set(key, recipes);
+    }
+    if (!S.layer.isConnected || token !== loadToken) return;
+    if (!recipes.length){
+      const main = mainId && getItem(mainId);
+      list.innerHTML = `<div class="empty">${main ? `Aucune recette avec ce filtre autour de « ${esc(main.name)} ». Essaie « Toutes » ou un autre ingrédient ! 🤔` : 'Aucune recette ne colle à ce filtre avec ton stock actuel. Essaie un autre filtre ! 🤔'}</div>`;
+      return;
+    }
+    current = recipes;
+    let info = '';
+    if (recipes.cycled){
+      seen.clear();
+      info = `<div class="notice demo">🔁 Tu as vu toutes les idées possibles avec ce stock (${recipes.total}). On recommence depuis le début !</div>`;
+    } else if (recipes.total){
+      const shownBefore = seen.size;
+      info = `<p class="sub" style="margin:12px 0 0">Idées ${Math.min(shownBefore + 1, recipes.total)}–${Math.min(shownBefore + recipes.length, recipes.total)} sur ${recipes.total} possibles avec ton stock</p>`;
+    }
+    list.innerHTML = info + recipes.map(recipeCard).join('');
+    bindCards(list, recipes);
+  };
+  const bindCards = (list, recipes) => {
+    $$('[data-cook]', list).forEach(b => b.onclick = () => openCook(recipes[+b.dataset.cook], () => { S.close(); }));
+    $$('[data-shop]', list).forEach(b => b.onclick = () => { recipes[+b.dataset.shop].missing.forEach(addToShopping); commit(); b.disabled = true; b.textContent = '✓ Ajouté aux courses'; });
+  };
+  S.body.addEventListener('click', e => {
+    const p = e.target.closest('[data-main]'); if (p){ mainId = p.dataset.main; opts.mainId = ''; seen.clear(); load(); return; }
+    const c = e.target.closest('[data-f]'); if (c){ filter = c.dataset.f; seen.clear(); load(); return; }
+    if (e.target.closest('[data-x="regen"]')){ current.forEach(r => seen.add(norm(r.title))); load(); }
+  });
+  load();
+}
+function recipeCard(r, i){
+  return `<article class="recipe" style="animation-delay:${i*0.08}s">
+    <div class="r-head"><h3>${esc(r.title)}</h3><span class="time">⏱ ${r.time} min</span></div>
+    <div class="tags">${r.tags.map(t => `<span class="tag ${esc(t)}">${esc(t)}</span>`).join('')}</div>
+    <p>${esc(r.desc)}</p>
+    <div class="r-stickers">
+      ${r.uses.slice().sort((a, b) => (b.itemId && b.itemId === r.mainId) - (a.itemId && a.itemId === r.mainId)).map(u => `<div class="r-ing ${u.itemId && u.itemId === r.mainId ? 'main' : ''}">${mini(u, u.name)}<b>${esc(u.name)}</b><span>${esc(u.amount)}</span></div>`).join('')}
+      ${r.missing.map(m => `<div class="r-ing missing">${mini(guessIcon(m), m)}<b>${esc(m)}</b><span>manque</span></div>`).join('')}
+    </div>
+    <ol class="steps">${r.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+    <div class="r-actions">
+      <button class="btn primary" data-cook="${i}">🍳 J’ai cuisiné ça</button>
+      ${r.missing.length ? `<button class="btn small" data-shop="${i}">🛒 Ajouter ce qui manque</button>` : ''}
+    </div>
+  </article>`;
+}
+
+function openCook(recipe, after){
+  const rows = recipe.uses.filter(u => u.itemId && getItem(u.itemId)).map(u => ({ u, it: getItem(u.itemId), on: true }));
+  let toShop = true;
+  const S = openSheet(`
+    <h2>Bon appétit ! 😋</h2>
+    <p class="sub">Je mets à jour ton stock pour « ${esc(recipe.title)} ». Décoche ce que tu n’as pas utilisé.</p>
+    <div>${rows.length ? rows.map((r, i) => { const pv = previewUse(r.it, r.u.spec); return `
+      <div class="cook-row">${mini(r.it, r.it.id)}<div><div class="t">${esc(r.it.name)}</div><div class="s">${esc(stateText(r.it))} → <b class="${pv.removed?'gone':''}">${esc(pv.text)}</b></div></div>
+      <label class="check"><input type="checkbox" data-i="${i}" checked aria-label="Mettre à jour ${esc(r.it.name)}"></label></div>`; }).join('') : '<div class="empty">Aucun aliment de ton stock à mettre à jour.</div>'}</div>
+    <label class="check" style="margin-top:14px"><input type="checkbox" id="cShop" checked> Ajouter les aliments terminés à la liste de courses</label>
+    <button class="btn primary big" data-x="apply" style="margin-top:16px">Mettre à jour mon stock</button>`, { label:'Mettre à jour le stock' });
+  S.body.addEventListener('change', e => { if (e.target.dataset.i != null) rows[+e.target.dataset.i].on = e.target.checked; if (e.target.id === 'cShop') toShop = e.target.checked; });
+  $('[data-x="apply"]', S.body).onclick = () => {
+    const snap = snapshot(); let done = 0, upd = 0;
+    rows.filter(r => r.on).forEach(r => {
+      const it = getItem(r.it.id); if (!it) return;
+      const pv = previewUse(it, r.u.spec);
+      if (pv.removed){ state.items = state.items.filter(x => x.id !== it.id); if (toShop) addToShopping(it.name); done++; }
+      else { if (it.mode === 'units') it.qty = pv.after; else it.frac = pv.after; upd++; }
+    });
+    commit(); S.close(); after && after();
+    toast(`🍳 Stock mis à jour : ${upd} modifié${upd>1?'s':''}, ${done} terminé${done>1?'s':''}`, { action:'Annuler', onAction: () => restore(snap) });
+  };
+}
+
+/* =====================================================================
+   LISTE DE COURSES
+   ===================================================================== */
+function openShopping(){
+  const S = openSheet('', { label:'Liste de courses' });
+  const paint = () => {
+    const open = state.shopping.filter(s => !s.done), done = state.shopping.filter(s => s.done);
+    S.body.innerHTML = `
+      <h2>Liste de courses</h2>
+      <p class="sub">${open.length} article${open.length>1?'s':''} à acheter</p>
+      <form class="shop-add" id="shopForm"><input class="input" id="shopIn" placeholder="Ajouter un article…" autocomplete="off" maxlength="60"><button class="btn primary" type="submit" aria-label="Ajouter">${UI.plus}</button></form>
+      ${state.shopping.length ? `<ul class="shop-list">${[...open, ...done].map(s => `
+        <li class="${s.done?'done':''}" data-id="${s.id}">
+          <label class="check"><input type="checkbox" data-t="${s.id}" ${s.done?'checked':''} aria-label="Acheté : ${esc(s.name)}"></label>
+          ${mini(guessIcon(s.name), s.id)}<span class="nm">${esc(s.name)}</span>
+          ${s.done ? `<button class="btn small" data-store="${s.id}" title="Ranger dans ma cuisine">Ranger</button>` : ''}
+          <button class="x" data-del="${s.id}" aria-label="Supprimer ${esc(s.name)}">${UI.trash}</button>
+        </li>`).join('')}</ul>` : '<div class="empty">Ta liste est vide. Quand tu termines un aliment, il peut arriver ici automatiquement. 🧺</div>'}
+      ${state.shopping.length ? `<div class="grid2" style="margin-top:16px"><button class="btn" data-x="copy">📋 Copier la liste</button><button class="btn" data-x="clear" ${done.length?'':'disabled'}>🧹 Retirer les cochés</button></div>` : ''}`;
+    $('#shopForm', S.body).onsubmit = e => { e.preventDefault(); const v = $('#shopIn', S.body).value.trim(); if (v){ state.shopping.unshift({ id:uid(), name:v, done:false }); commit(); paint(); $('#shopIn', S.body).focus(); } };
+  };
+  paint();
+  S.body.addEventListener('change', e => { const id = e.target.dataset.t; if (!id) return; const s = state.shopping.find(x => x.id === id); if (s){ s.done = e.target.checked; commit(); paint(); } });
+  S.body.addEventListener('click', e => {
+    const del = e.target.closest('[data-del]'); if (del){ state.shopping = state.shopping.filter(x => x.id !== del.dataset.del); commit(); paint(); return; }
+    const st = e.target.closest('[data-store]'); if (st){
+      const s = state.shopping.find(x => x.id === st.dataset.store); if (!s) return;
+      const it = makeItem({ name: s.name }); state.items.push(it); state.shopping = state.shopping.filter(x => x !== s);
+      commit(); bumpZones([it.zone]); paint(); toast(`✨ ${esc(it.name)} rangé dans ${ZONES[it.zone].name}`, { action:'Modifier', onAction: () => openItem(it.id) }); return;
+    }
+    const x = e.target.closest('[data-x]'); if (!x) return;
+    if (x.dataset.x === 'clear'){ state.shopping = state.shopping.filter(s => !s.done); commit(); paint(); }
+    if (x.dataset.x === 'copy'){
+      const txt = state.shopping.filter(s => !s.done).map(s => '• ' + s.name).join('\n') || '(liste vide)';
+      (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast('📋 Liste copiée'), () => { prompt('Copie ta liste :', txt); });
+    }
+  });
+}
+
+/* =====================================================================
+   RÉGLAGES : clé API, export / import
+   ===================================================================== */
+function openSettings(){
+  const S = openSheet('', { label:'Réglages' });
+  const paint = (msg='') => {
+    S.body.innerHTML = `
+      <h2>Réglages</h2>
+      <p class="sub">Tout est stocké uniquement dans ce navigateur.</p>
+
+      <div class="field-label">Clé API Claude (Anthropic)</div>
+      <div class="key-row">
+        <input class="input" id="sKey" type="password" placeholder="sk-ant-…" value="${esc(state.settings.apiKey)}" autocomplete="off" spellcheck="false">
+        <button class="btn" data-x="show" aria-label="Afficher / masquer la clé">👁</button>
+      </div>
+      <div class="field-label">Modèle</div>
+      <input class="input" id="sModel" value="${esc(state.settings.model || DEFAULT_MODEL)}" spellcheck="false">
+      <div class="grid2" style="margin-top:12px"><button class="btn primary" data-x="saveKey">Enregistrer</button><button class="btn" data-x="test">Tester la connexion</button></div>
+      <div id="sMsg">${msg}</div>
+      <p class="small-print">La clé est appelée directement depuis ton navigateur vers <b>api.anthropic.com</b> (en-tête <code>anthropic-dangerous-direct-browser-access</code>). Elle reste dans le stockage local de ce navigateur et n’est jamais incluse dans l’export. Usage personnel uniquement : ne partage pas ce fichier une fois la clé enregistrée sur un appareil commun. Sans clé, l’appli fonctionne en mode démo.</p>
+      ${hasKey() ? '<button class="btn small ghost" data-x="removeKey">Supprimer la clé</button>' : ''}
+
+      <div class="field-label">Mes données</div>
+      <div class="grid2"><button class="btn" data-x="export">⬇️ Exporter (JSON)</button><button class="btn" data-x="import">⬆️ Importer (JSON)</button></div>
+      <p class="small-print">${state.items.length} aliments · ${state.shopping.length} articles de courses. Exporte régulièrement pour ne jamais perdre ton inventaire.</p>
+
+      <div class="field-label">Stockage</div>
+      <div class="store-info" id="storeInfo">${storageMode === 'idb' ? '✅ IndexedDB' : storageMode === 'local' ? '⚠️ Stockage de secours (localStorage)' : '❌ Aucun stockage disponible : rien n’est sauvegardé'}${storageError ? `<br><span style="color:#A4282E">Problème : ${esc(storageError)}</span>` : ''}<br><span id="storeUse" style="color:var(--muted)">Calcul de l’espace utilisé…</span></div>
+      <p class="small-print">Les photos ne sont jamais enregistrées en taille réelle : seules des vignettes 200 × 200 px compressées peuvent être gardées comme stickers.</p>
+
+      <div class="field-label">Zone sensible</div>
+      <div class="grid2">
+        <button class="btn small" data-x="reset">↺ Données de démo</button>
+        <button class="btn small danger" data-x="wipe">🧨 Réinitialiser le stockage</button>
+      </div>
+      <p class="small-print">« Réinitialiser le stockage » efface complètement la base locale (utile en cas de blocage), puis repart des données de démo. Ta clé API et ton modèle sont conservés. Exporte d’abord si tu veux garder ton inventaire.</p>`;
+    fillStorageUsage();
+  };
+  const fillStorageUsage = async () => {
+    const el = () => $('#storeUse', S.body);
+    const own = new Blob([JSON.stringify(state)]).size;
+    let txt = `Mes données : ${(own / 1024).toFixed(1)} Ko`;
+    try { if (navigator.storage && navigator.storage.estimate){ const e = await navigator.storage.estimate(); if (e.quota) txt += ` · espace du site : ${(e.usage / 1048576).toFixed(1)} Mo utilisés sur ${(e.quota / 1048576).toFixed(0)} Mo`; } } catch(e){}
+    if (el()) el().textContent = txt;
+  };
+  paint();
+  S.body.addEventListener('click', async e => {
+    const x = e.target.closest('[data-x]'); if (!x) return;
+    const k = $('#sKey', S.body), m = $('#sModel', S.body);
+    switch (x.dataset.x){
+      case 'show': k.type = k.type === 'password' ? 'text' : 'password'; break;
+      case 'saveKey':
+        state.settings.apiKey = k.value.trim(); state.settings.model = m.value.trim() || DEFAULT_MODEL; commit();
+        paint(state.settings.apiKey ? '<div class="notice ok">✅ Clé enregistrée. La vraie reconnaissance photo et les recettes IA sont activées.</div>' : '<div class="notice demo">Clé vide : mode démo.</div>');
+        break;
+      case 'removeKey': state.settings.apiKey = ''; commit(); paint('<div class="notice demo">Clé supprimée : retour au mode démo.</div>'); break;
+      case 'test': {
+        state.settings.apiKey = k.value.trim(); state.settings.model = m.value.trim() || DEFAULT_MODEL; commit();
+        if (!hasKey()){ $('#sMsg', S.body).innerHTML = '<div class="notice err">Colle d’abord ta clé API.</div>'; return; }
+        $('#sMsg', S.body).innerHTML = '<div class="notice demo"><span class="spinner dark"></span> Test en cours…</div>';
+        try {
+          await callClaude({ content:'Test de connexion : réponds simplement ok = true.', schema:{ type:'object', additionalProperties:false, required:['ok'], properties:{ ok:{ type:'boolean' } } }, effort:'low', maxTokens:2000 });
+          $('#sMsg', S.body).innerHTML = '<div class="notice ok">✅ Connexion réussie ! L’IA est prête.</div>';
+        } catch(err){ $('#sMsg', S.body).innerHTML = `<div class="notice err">❌ ${esc(err.message)}</div>`; }
+        break;
+      }
+      case 'export': {
+        const data = { app:'ma-cuisine', version:1, exportedAt:new Date().toISOString(), items:state.items, shopping:state.shopping, settings:{ model: state.settings.model } };
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type:'application/json' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+        a.download = `ma-cuisine-${new Date().toISOString().slice(0,10)}.json`; document.body.appendChild(a); a.click();
+        setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+        toast('⬇️ Sauvegarde exportée'); break;
+      }
+      case 'import': $('#fileImport').click(); break;
+      case 'wipe':
+        if (confirm('Effacer complètement le stockage local de l’application ?\n\nTon inventaire et ta liste de courses seront supprimés et remplacés par les données de démo (ta clé API est conservée). Pense à exporter avant si besoin.')){
+          x.disabled = true;
+          await resetStorage();
+          paint(storageMode === 'memory' ? '<div class="notice err">Stockage réinitialisé, mais le navigateur bloque toujours la sauvegarde ici.</div>' : '<div class="notice ok">✅ Stockage réinitialisé.</div>');
+          toast('🧨 Stockage réinitialisé');
+        }
+        break;
+      case 'reset':
+        if (confirm('Remplacer tout ton inventaire et ta liste de courses par les données de démo ? (ta clé API est conservée)')){
+          const snap = snapshot(); const d = defaultState(); state.items = d.items; state.shopping = []; commit(); paint();
+          toast('↺ Données de démo restaurées', { action:'Annuler', onAction: () => { restore(snap); paint(); } });
+        }
+        break;
+    }
+  });
+  $('#fileImport').onchange = async e => {
+    const file = e.target.files && e.target.files[0]; e.target.value = ''; if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      if (!data || !Array.isArray(data.items)) throw new Error('Ce fichier ne ressemble pas à une sauvegarde Ma Cuisine.');
+      if (!confirm(`Importer ${data.items.length} aliments ? Cela remplace ton inventaire actuel.`)) return;
+      const snap = snapshot();
+      const ns = normalizeState({ items:data.items, shopping:data.shopping || [], settings:state.settings });
+      state.items = ns.items; state.shopping = ns.shopping; commit(); paint();
+      toast(`⬆️ ${state.items.length} aliments importés`, { action:'Annuler', onAction: () => { restore(snap); paint(); } });
+    } catch(err){ toast('⚠️ Import impossible : ' + esc(err.message)); }
+  };
+}
+
+/* =====================================================================
+   DÉMARRAGE
+   ===================================================================== */
+$('#btnAdd').onclick = () => openAdd(currentZone || null);
+$('#btnCook').onclick = () => openRecipes();
+$('#btnShop').onclick = openShopping;
+$('#btnSettings').onclick = openSettings;
+(async () => {
+  await initStorage();
+  rerender();
+  if (storageMode === 'local') toast('⚠️ IndexedDB indisponible : sauvegarde de secours dans localStorage.', { action:'Détails', onAction: openSettings, ms:7000 });
+})();
+</script>
+</body>
+</html>
